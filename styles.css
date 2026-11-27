@@ -1,0 +1,144 @@
+:root {
+  --ink: #161310;
+  --cream: #f3ece2;
+  --gold: #d7b483;
+  --muted: #b3a394;
+  --line: rgba(243, 236, 226, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: "Outfit", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.glow {
+  position: fixed;
+  inset: auto auto 8% -8%;
+  width: min(72vw, 820px);
+  height: min(72vw, 820px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(215, 180, 131, 0.22) 0%,
+    rgba(215, 180, 131, 0.06) 38%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.frame {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border: 1px solid var(--line);
+  margin: clamp(0.6rem, 1.6vw, 1rem);
+  min-height: calc(100dvh - clamp(1.2rem, 3.2vw, 2rem));
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.mark {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(215, 180, 131, 0.45);
+}
+
+.label,
+.kicker,
+.bottom p {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero {
+  padding: 8vh 0 6vh;
+}
+
+.kicker {
+  color: var(--gold);
+  margin-bottom: clamp(1rem, 2.5vw, 1.6rem);
+}
+
+h1 {
+  font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  font-weight: 300;
+  font-size: clamp(4.6rem, 16vw, 12.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
+}
+
+h1 span {
+  display: block;
+}
+
+h1 span:last-child {
+  font-style: italic;
+  font-weight: 300;
+  padding-left: 0.18em;
+  color: #f7f1e8;
+}
+
+.bottom p:last-child {
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .bottom p:last-child {
+    text-align: left;
+  }
+
+  h1 {
+    letter-spacing: -0.04em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glow {
+    animation: breathe 9s ease-in-out infinite;
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
