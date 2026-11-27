@@ -105,21 +105,7 @@ h1 span:last-child {
   color: #f7f1e8;
 }
 
-.bottom p:last-child {
-  text-align: right;
-}
-
 @media (max-width: 640px) {
-  .bottom {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 0.55rem;
-  }
-
-  .bottom p:last-child {
-    text-align: left;
-  }
-
   h1 {
     letter-spacing: -0.04em;
   }
