@@ -206,7 +206,6 @@ def page(title, description, body_class, current, main):
         <p class="label footer-label">About</p>
         <a href="/about/">About</a>
         <a href="/about/#contact">Contact</a>
-        <a href="mailto:{EMAIL}">{EMAIL}</a>
       </div>
     </div>
   </footer>
