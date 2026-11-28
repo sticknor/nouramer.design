@@ -1194,7 +1194,7 @@ html.is-unlocked .library { display: block; }
 
 .timeline li {
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr) 180px;
+  grid-template-columns: 140px minmax(0, 1fr);
   gap: 24px;
   padding: 24px 0;
   border-top: 1px solid var(--line);
@@ -1205,8 +1205,6 @@ html.is-unlocked .library { display: block; }
 .org { color: var(--muted); margin: 4px 0 8px; }
 
 .timeline .detail { max-width: 42em; color: #d4d4d4; }
-
-.timeline .ph { aspect-ratio: 16 / 10; }
 
 .skill-grid {
   display: grid;
@@ -1367,7 +1365,6 @@ html.is-unlocked .library { display: block; }
   .row .num { display: none; }
 
   .timeline li { grid-template-columns: 88px minmax(0, 1fr); }
-  .timeline li:nth-child(n + 3) .ph { display: none; }
 
   .portrait { max-width: 280px; }
 }

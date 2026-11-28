@@ -710,15 +710,15 @@ def about():
       </div>
 """
     entries = [
-        ("Now", "Master’s in Architecture", "University name · In progress", True),
-        ("2024–2026", "Architect", "LEED Green Associate", True),
-        ("2023–2024", "Teaching Assistant", "Architecture studio, Egypt", False),
-        ("2024", "Published paper", "Journal name to come", False),
-        ("2022–", "Freelance Architect &amp; Interior Designer", "Residential and healthcare studios", False),
-        ("Year", "B.Sc. Architectural Engineering", "University name", False),
+        ("Now", "Master’s in Architecture", "University name · In progress"),
+        ("2024–2026", "Architect", "LEED Green Associate"),
+        ("2023–2024", "Teaching Assistant", "Architecture studio, Egypt"),
+        ("2024", "Published paper", "Journal name to come"),
+        ("2022–", "Freelance Architect &amp; Interior Designer", "Residential and healthcare studios"),
+        ("Year", "B.Sc. Architectural Engineering", "University name"),
     ]
     items = []
-    for when, role, org, _photo in entries:
+    for when, role, org in entries:
         items.append(
             f"""<li>
         <p class="label">{when}</p>
@@ -727,7 +727,6 @@ def about():
           <p class="org">{org}</p>
           <p class="detail">Two lines of detail to come.</p>
         </div>
-        <span class="ph" role="img" aria-label="Photo"></span>
       </li>"""
         )
     main = f"""
