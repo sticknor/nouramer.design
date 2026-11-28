@@ -709,26 +709,93 @@ def about():
         <p class="skill"><span>Arabic</span><span class="lang">Mother tongue</span></p>
       </div>
 """
-    entries = [
-        ("Now", "Master’s in Architecture", "University name · In progress"),
-        ("2024–2026", "Architect", "LEED Green Associate"),
-        ("2023–2024", "Teaching Assistant", "Architecture studio, Egypt"),
-        ("2024", "Published paper", "Journal name to come"),
-        ("2022–", "Freelance Architect &amp; Interior Designer", "Residential and healthcare studios"),
-        ("Year", "B.Sc. Architectural Engineering", "University name"),
+    # The resume section follows the resume PDF, in the same order and wording.
+    resume = [
+        ("Experience", [
+            ("Apr 2024 – Jul 2026", "Architect", "Dar Al-Handasah Shair &amp; Partners", [
+                "Lead technical design, project management, and multidisciplinary coordination of a large-scale "
+                "educational and cultural development for high-profile international client DIFC in Dubai, comprising "
+                "4 parcels ranging from 46,857 m² to 206,525 m² GFA each, with a total of 6 office towers, "
+                "3 educational towers, 1 hotel, 1 museum, and 2 residential towers.",
+                "Progressed the project through all RIBA stages from concept design through detailed design, "
+                "coordinating with international consultants including structural, MEP, and landscape disciplines.",
+                "Responsible for area calculations across the development and the production of large drawing "
+                "packages including miscellaneous details.",
+            ]),
+            ("Aug 2023 – Present", "Designer and Technical Engineer", "Freelancer", [
+                "Designed residential, healthcare, and office spaces from scratch in response to individual client "
+                "briefs, ensuring all designs met relevant standards including healthcare requirements.",
+                "Engaged in a high-profile urban-scale renovation and redesign project in Saudi Arabia, focusing on "
+                "the dormitory neighborhood at King Fahad University of Petroleum and Minerals.",
+            ]),
+            ("Sep 2023 – Apr 2024", "Teaching Assistant", "The British University in Egypt", [
+                "Supported students in conceptualizing and developing architectural designs, structures, and thesis "
+                "projects, with a focus on final-year students.",
+                "Constructed large-scale 3D physical models using fabrication techniques including 3D printing and "
+                "laser cutting.",
+            ]),
+            ("Jul 2023 – Sep 2023", "Designer", "Squad Production and Duces", []),
+            ("2021 – 2023", "Architecture Intern", "", [
+                "EHAF Consulting Engineers, May 2023 – July 2023",
+                "MB Designs, August 2022 – October 2022",
+                "Land Consultants, August 2021 – October 2021",
+            ]),
+        ]),
+        ("Published Papers", [
+            ("2024", "Smart Materials for Modern Facades: An AI-Powered Selection Process", "Amer, N., &amp; Nagy, G.", [
+                "In IOP Conference Series: Earth and Environmental Science (Vol. 1396, No. 1, p. 012014). "
+                "IOP Publishing.",
+            ]),
+        ]),
+        ("Workshops and Courses", [
+            ("Jul 2022", "Parametric and Kinetic Facade Design Workshop",
+             "Accademia delle Arti e Nuove Tecnologie (AANT University), Rome, Italy", [
+                "Mastered Grasshopper, Rhino, and Arduino; led a team to first place in a competition for kinetic "
+                "facade design.",
+            ]),
+            ("Jun 2022", "City Information Modelling Course", "DigitalFUTURES", []),
+        ]),
+        ("Awards &amp; Honors", [
+            ("2024", "Best Paper Award", "ICCAE-15 Conference", [
+                "Recognized for submitting and presenting the best paper among Ph.D. holders, master’s-level "
+                "engineers, and doctors at the conference.",
+            ]),
+            ("2023, 2025", "Competitions", "", [
+                "Young Visionary Architecture Competition YVAC2023 (2023)",
+                "TerraViva La Juanita Competition (2025)",
+            ]),
+            ("All semesters", "Dean’s List", "Ranked #1 across entire class", []),
+        ]),
+        ("Education", [
+            ("Sep 2026 – Present", "Master of Architecture", "New York Institute of Technology", []),
+            ("Feb 2026", "LEED Green Associate", "LEED Accreditation", []),
+            ("Jun 2024", "Bachelor of Architectural Engineering (RIBA Part 1)",
+             "The British University in Egypt, accredited by London South Bank University", [
+                "GPA: 4.0 / 4.0, Distinction with Honours.",
+            ]),
+        ]),
     ]
-    items = []
-    for when, role, org in entries:
-        items.append(
-            f"""<li>
+    groups = []
+    for heading, entries in resume:
+        items = []
+        for when, role, org, details in entries:
+            org_line = '<p class="org">{0}</p>'.format(org) if org else ""
+            detail_lines = "".join('<p class="detail">{0}</p>'.format(line) for line in details)
+            items.append(
+                f"""<li>
         <p class="label">{when}</p>
         <div>
-          <h3>{role}</h3>
-          <p class="org">{org}</p>
-          <p class="detail">Two lines of detail to come.</p>
+          <h4>{role}</h4>
+          {org_line}{detail_lines}
         </div>
       </li>"""
+            )
+        groups.append(
+            f"""
+      <h3 class="resume-heading">{heading}</h3>
+      <ol class="timeline">{''.join(items)}</ol>"""
         )
+    headshot = {"src": "/assets/about/headshot.webp", "w": 576, "h": 768}
     main = f"""
     <section class="about-hero wrap">
       <div>
@@ -738,14 +805,14 @@ def about():
         <p class="lede" style="margin-top:18px">Biography to come.</p>
         <p class="downloads"><a href="/files/nour-amer-resume.pdf">Resume PDF</a><a href="/files/nour-amer-portfolio.pdf">Portfolio PDF</a></p>
       </div>
-      <div class="ph portrait" role="img" aria-label="Headshot"></div>
+      <div class="ph portrait">{img(headshot, "Nour Amer in front of the Colosseum in Rome", eager=True)}</div>
     </section>
     <section class="block wrap" id="resume">
       <div class="section-head">
         <h2>Resume</h2>
         <a class="more" href="/files/nour-amer-resume.pdf">Download PDF</a>
       </div>
-      <ol class="timeline">{''.join(items)}</ol>
+      {''.join(groups)}
     </section>
     <section class="block wrap" id="skillset">
       <h2>Skillset</h2>
