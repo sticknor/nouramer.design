@@ -192,17 +192,8 @@
   }
 
   // Films sit over a still render and are revealed once they are really playing.
-  document.querySelectorAll(".scene video, .hero-still video").forEach(function (film) {
+  document.querySelectorAll(".scene video").forEach(function (film) {
     film.addEventListener("playing", function () { film.classList.add("is-ready"); });
-  });
-
-  // The film at the top of a project page loops quietly behind the title.
-  document.querySelectorAll(".hero-still video").forEach(function (film) {
-    if (reduced) return;
-    film.play().catch(function () {});
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden) film.play().catch(function () {});
-    });
   });
 
   document.querySelectorAll("[data-filter-group]").forEach(function (group) {

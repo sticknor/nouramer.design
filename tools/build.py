@@ -108,17 +108,16 @@ def images(slug):
     return CONTENT["projects"][slug]
 
 
-def film(slug, preload="auto", loop=False):
-    """A silent <video> for a project's film, or nothing if it has none.
+def film(slug, preload="auto"):
+    """A silent <video> for a project's film on the home splash, or nothing if it has none.
 
     site.js starts it; nothing plays for visitors who ask for reduced motion.
     """
     clip = images(slug).get("film")
     if not clip:
         return ""
-    loop_attr = " loop" if loop else ""
     return (
-        f'<video muted playsinline{loop_attr} preload="{preload}" aria-hidden="true" tabindex="-1">'
+        f'<video muted playsinline preload="{preload}" aria-hidden="true" tabindex="-1">'
         f'<source src="{clip["src"]}" type="video/mp4"></video>'
     )
 
@@ -457,7 +456,7 @@ def project_page(index):
 
     main = f"""
     <section class="hero">
-      <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}{film(project["slug"], loop=True)}</div>
+      <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}</div>
       <div class="hero-copy wrap">
         <p class="label">{project['num']} / 05</p>
         <h1>{project['title']}</h1>

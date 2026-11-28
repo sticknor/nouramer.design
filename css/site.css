@@ -279,8 +279,7 @@ body.home .site-footer {
 }
 
 .scene img,
-.scene video,
-.hero-still video {
+.scene video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -290,14 +289,12 @@ body.home .site-footer {
 }
 
 /* A film sits over its still render and fades in once it is actually playing. */
-.scene video,
-.hero-still video {
+.scene video {
   opacity: 0;
   transition: opacity 600ms ease;
 }
 
-.scene video.is-ready,
-.hero-still video.is-ready { opacity: 1; }
+.scene video.is-ready { opacity: 1; }
 
 /* Darkens the top and bottom of the scene so the nav and headline stay readable. */
 .splash::after {
