@@ -84,6 +84,12 @@
     var index = 0;
     var timer = null;
     var paused = reduced;
+    // Scenes change through black: fade out, swap while dark, fade back in.
+    // FADE matches the transition length in site.css.
+    var FADE = 900;
+    var HOLD = 200;
+    var changing = false;
+    var target = 0;
 
     function stop() {
       if (timer) window.clearTimeout(timer);
@@ -98,8 +104,46 @@
       timer = window.setTimeout(function () {
         var film = films[index];
         if (film && !film.paused && !film.ended) return;
-        show(index + 1);
+        go(index + 1);
       }, 7000);
+    }
+
+    function mark(current) {
+      tabs.forEach(function (tab, i) {
+        var on = i === current;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      segs.forEach(function (seg, i) {
+        seg.classList.toggle("is-on", i < current);
+      });
+    }
+
+    // Fade the film and the hero text to black together, swap, then fade the next in.
+    function go(next) {
+      target = (next + scenes.length) % scenes.length;
+      if (reduced) {
+        show(target);
+        return;
+      }
+      if (changing) {
+        mark(target);
+        return;
+      }
+      if (target === index) return;
+      changing = true;
+      stop();
+      mark(target);
+      splash.classList.add("is-dark");
+      window.setTimeout(function () {
+        show(target);
+        window.setTimeout(function () {
+          splash.classList.remove("is-dark");
+          changing = false;
+          // A scene picked during the swap is shown next.
+          if (target !== index) go(target);
+        }, HOLD);
+      }, FADE);
     }
 
     function show(next) {
@@ -122,22 +166,20 @@
         upcoming.setAttribute("preload", "auto");
         upcoming.load();
       }
-      tabs.forEach(function (tab, i) {
-        var on = i === index;
-        tab.classList.toggle("is-active", on);
-        tab.setAttribute("aria-selected", on ? "true" : "false");
-      });
-      segs.forEach(function (seg, i) {
-        seg.classList.toggle("is-on", i < index);
-      });
+      mark(index);
       if (caption) caption.textContent = scenes[index].getAttribute("data-caption") || "";
       wait();
     }
 
     films.forEach(function (film, i) {
       if (!film) return;
+      // Begin the fade just before the film runs out, so it is still moving as it goes dark.
+      film.addEventListener("timeupdate", function () {
+        if (i !== index || paused || changing || !film.duration) return;
+        if (film.duration - film.currentTime <= FADE / 1000) go(index + 1);
+      });
       film.addEventListener("ended", function () {
-        if (i === index && !paused) show(index + 1);
+        if (i === index && !paused && !changing) go(index + 1);
       });
     });
 
@@ -155,7 +197,7 @@
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
-        show(Number(tab.getAttribute("data-scene-tab")));
+        go(Number(tab.getAttribute("data-scene-tab")));
       });
     });
 

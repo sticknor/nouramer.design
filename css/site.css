@@ -265,10 +265,19 @@ body.home .site-footer {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 700ms ease;
+  transition: opacity 900ms ease;
 }
 
 .scene.is-active { opacity: 1; }
+
+/* Between scenes the film and the hero text fade to black together (see site.js). */
+.splash.is-dark .scene.is-active { opacity: 0; }
+
+.splash-copy .label,
+.splash-copy h1 { transition: opacity 900ms ease; }
+
+.splash.is-dark .splash-copy .label,
+.splash.is-dark .splash-copy h1 { opacity: 0; }
 
 .ph {
   width: 100%;
