@@ -128,6 +128,7 @@ def page(title, description, body_class, current, main):
         ("schematic", "/schematic-drawings/", f"Schematic Drawings{LOCK}"),
         ("sketches", "/sketches/", "Sketches"),
         ("about", "/about/", "About"),
+        ("contact", "/contact/", "Contact"),
     ]
     links = []
     for key, href, label in nav:
@@ -171,7 +172,8 @@ def page(title, description, body_class, current, main):
       </div>
       <a class="menu-link is-gated" href="/schematic-drawings/" data-preview="Schematic Drawings — available to reviewers" data-preview-img="">Schematic Drawings {LOCK}</a>
       <a class="menu-link" href="/sketches/" data-preview="Sketches — personal studies" data-preview-img="{preview['sketches']}">Sketches</a>
-      <a class="menu-link" href="/about/" data-preview="About — practice, resume, contact" data-preview-img="">About</a>
+      <a class="menu-link" href="/about/" data-preview="About — practice and resume" data-preview-img="">About</a>
+      <a class="menu-link" href="/contact/" data-preview="Contact — email, phone, LinkedIn" data-preview-img="">Contact</a>
     </nav>
     <figure class="menu-preview">
       <div class="preview-frame"><img src="{preview['design']}" alt="" data-preview-image loading="lazy" decoding="async"></div>
@@ -205,7 +207,7 @@ def page(title, description, body_class, current, main):
       <div>
         <p class="label footer-label">About</p>
         <a href="/about/">About</a>
-        <a href="/about/#contact">Contact</a>
+        <a href="/contact/">Contact</a>
       </div>
     </div>
   </footer>
@@ -280,7 +282,7 @@ def home():
     <section class="practice wrap" id="practice">
       <p class="label">Practice</p>
       <p class="statement">Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.</p>
-      <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/about/#contact">Contact</a></p>
+      <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/contact/">Contact</a></p>
     </section>
     <section class="section wrap">
       <div class="section-head">
@@ -706,12 +708,7 @@ def about():
         <h1>Nour Amer</h1>
         <p class="statement">Architect, LEED Green Associate and Master’s candidate. I believe architecture and art are welded together to change how people feel in a place.</p>
         <p class="lede" style="margin-top:18px">Biography to come.</p>
-        <div class="contact-list" id="contact">
-          <a href="mailto:{EMAIL}">{EMAIL}</a>
-          <a href="tel:{TEL}">{PHONE}</a>
-          <span>LinkedIn</span>
-          <p class="downloads"><a href="/files/nour-amer-resume.pdf">Resume PDF</a><a href="/files/nour-amer-portfolio.pdf">Portfolio PDF</a></p>
-        </div>
+        <p class="downloads"><a href="/files/nour-amer-resume.pdf">Resume PDF</a><a href="/files/nour-amer-portfolio.pdf">Portfolio PDF</a></p>
       </div>
       <div class="ph portrait" role="img" aria-label="Headshot"></div>
     </section>
@@ -728,7 +725,7 @@ def about():
     </section>
     <section class="close-band wrap">
       <h2>Let’s build<br>something.</h2>
-      <p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{TEL}">{PHONE}</a></p>
+      <p><a href="/contact/">Get in touch →</a></p>
     </section>
 """
     write("about/index.html", page(
@@ -736,6 +733,28 @@ def about():
         "Nour Amer is an architect, LEED Green Associate and master’s candidate based in New York.",
         "page",
         "about",
+        main,
+    ))
+
+
+def contact():
+    main = f"""
+    <section class="contact wrap">
+      <p class="label">Contact</p>
+      <h1>Let’s build<br>something.</h1>
+      <dl class="contact-rows">
+        <div><dt class="label">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
+        <div><dt class="label">Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
+        <div><dt class="label">LinkedIn</dt><dd class="pending">Link to come</dd></div>
+        <div><dt class="label">Based in</dt><dd>New York City</dd></div>
+      </dl>
+    </section>
+"""
+    write("contact/index.html", page(
+        "Contact — Nour Amer",
+        "Contact Nour Amer, architect based in New York City.",
+        "page",
+        "contact",
         main,
     ))
 
@@ -749,3 +768,4 @@ if __name__ == "__main__":
     schematics()
     sketches()
     about()
+    contact()
