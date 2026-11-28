@@ -551,7 +551,8 @@ body.home .site-footer {
   display: grid;
   justify-items: start;
   gap: 18px;
-  max-width: 720px;
+  /* One column of the two-column grid above, so it ends where Client Work ends. */
+  width: calc((100% - var(--gap)) / 2);
 }
 
 .teaser-card::before {
@@ -1306,6 +1307,8 @@ html.is-unlocked .library { display: block; }
   .sheets,
   .type-grid { grid-template-columns: 1fr 1fr; }
 
+  .teaser-card { padding: 32px; }
+
   .render { grid-column: span 6; }
 
   .render.is-lead {
@@ -1429,7 +1432,7 @@ html.is-unlocked .library { display: block; }
 
   .rail-item { flex-basis: 78%; }
 
-  .teaser-card { padding: 28px 20px; }
+  .teaser-card { width: auto; padding: 28px 20px; }
   .teaser-card::before { background: rgba(11, 11, 11, 0.86); }
 
   .close-band,
