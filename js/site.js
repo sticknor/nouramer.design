@@ -84,10 +84,10 @@
     var index = 0;
     var timer = null;
     var paused = reduced;
-    // Scenes change through black: fade out, swap while dark, fade back in.
-    // FADE matches the transition length in site.css.
-    var FADE = 900;
-    var HOLD = 200;
+    // Scenes crossfade under a brief dark wash, and the hero text dips out and back
+    // with it. FADE and HALF match the transition lengths in site.css.
+    var FADE = 800;
+    var HALF = 400;
     var changing = false;
     var target = 0;
 
@@ -119,11 +119,15 @@
       });
     }
 
-    // Fade the film and the hero text to black together, swap, then fade the next in.
+    function label() {
+      if (caption) caption.textContent = scenes[index].getAttribute("data-caption") || "";
+    }
+
     function go(next) {
       target = (next + scenes.length) % scenes.length;
       if (reduced) {
         show(target);
+        label();
         return;
       }
       if (changing) {
@@ -132,17 +136,21 @@
       }
       if (target === index) return;
       changing = true;
-      stop();
-      mark(target);
-      splash.classList.add("is-dark");
+      // The outgoing scene stays in place, still playing, while the next fades in over it.
+      var from = index;
+      scenes[from].classList.add("is-leaving");
+      show(target);
+      splash.classList.add("is-changing");
       window.setTimeout(function () {
-        show(target);
-        window.setTimeout(function () {
-          splash.classList.remove("is-dark");
-          changing = false;
-          // A scene picked during the swap is shown next.
-          if (target !== index) go(target);
-        }, HOLD);
+        // The text is hidden at the midpoint, so the caption changes unseen.
+        label();
+        splash.classList.remove("is-changing");
+        changing = false;
+        if (target !== index) go(target);
+      }, HALF);
+      window.setTimeout(function () {
+        scenes[from].classList.remove("is-leaving");
+        if (from !== index && films[from]) films[from].pause();
       }, FADE);
     }
 
@@ -154,7 +162,7 @@
         var film = films[i];
         if (!film) return;
         if (!on) {
-          film.pause();
+          if (!scene.classList.contains("is-leaving")) film.pause();
         } else if (!paused) {
           if (film.readyState > 0) film.currentTime = 0;
           film.play().catch(function () {});
@@ -167,13 +175,12 @@
         upcoming.load();
       }
       mark(index);
-      if (caption) caption.textContent = scenes[index].getAttribute("data-caption") || "";
       wait();
     }
 
     films.forEach(function (film, i) {
       if (!film) return;
-      // Begin the fade just before the film runs out, so it is still moving as it goes dark.
+      // Begin the crossfade just before the film runs out, so it is still moving as it leaves.
       film.addEventListener("timeupdate", function () {
         if (i !== index || paused || changing || !film.duration) return;
         if (film.duration - film.currentTime <= FADE / 1000) go(index + 1);

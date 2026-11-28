@@ -286,6 +286,7 @@ def home():
     <section class="splash" aria-label="Selected scenes">
       <div class="scenes">
         {''.join(stills)}
+        <div class="splash-dim" aria-hidden="true"></div>
       </div>
       <div class="splash-ui wrap">
         <div class="splash-copy">
