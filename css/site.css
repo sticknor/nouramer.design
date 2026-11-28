@@ -265,7 +265,7 @@ body.home .site-footer {
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1000ms ease;
+  transition: opacity 600ms ease;
 }
 
 /* Scenes crossfade: the next fades in on top while the outgoing one stays put beneath it. */
@@ -280,7 +280,7 @@ body.home .site-footer {
   z-index: 3;
   background: #000;
   opacity: 0;
-  transition: opacity 500ms ease;
+  transition: opacity 300ms ease;
 }
 
 .splash.is-changing .splash-dim { opacity: 0.5; }

@@ -86,8 +86,10 @@
     var paused = reduced;
     // Scenes crossfade under a brief dark wash. FADE and HALF match the transition
     // lengths in site.css.
-    var FADE = 1000;
-    var HALF = 500;
+    var FADE = 600;
+    var HALF = 300;
+    // How long a finished film rests on its last frame before the next one comes in.
+    var REST = 600;
     var changing = false;
     var target = 0;
 
@@ -136,7 +138,7 @@
       }
       if (target === index) return;
       changing = true;
-      // The outgoing scene stays in place, still playing, while the next fades in over it.
+      // The outgoing scene stays in place while the next fades in over it.
       var from = index;
       scenes[from].classList.add("is-leaving");
       show(target);
@@ -180,13 +182,13 @@
 
     films.forEach(function (film, i) {
       if (!film) return;
-      // Begin the crossfade just before the film runs out, so it is still moving as it leaves.
-      film.addEventListener("timeupdate", function () {
-        if (i !== index || paused || changing || !film.duration) return;
-        if (film.duration - film.currentTime <= FADE / 1000) go(index + 1);
-      });
+      // Each film plays right through, rests a moment, then gives way to the next.
       film.addEventListener("ended", function () {
-        if (i === index && !paused && !changing) go(index + 1);
+        if (i !== index || paused) return;
+        stop();
+        timer = window.setTimeout(function () {
+          if (i === index && !paused) go(index + 1);
+        }, REST);
       });
     });
 
