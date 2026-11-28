@@ -136,10 +136,6 @@
 
     films.forEach(function (film, i) {
       if (!film) return;
-      // Each scene sets how fast its film runs; the default rate survives a reload of the film.
-      var speed = Number(scenes[i].getAttribute("data-speed")) || 1;
-      film.defaultPlaybackRate = speed;
-      film.playbackRate = speed;
       film.addEventListener("ended", function () {
         if (i === index && !paused) show(index + 1);
       });
