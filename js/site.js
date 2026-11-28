@@ -84,8 +84,8 @@
     var index = 0;
     var timer = null;
     var paused = reduced;
-    // Scenes crossfade under a brief dark wash, and the hero text dips out and back
-    // with it. FADE and HALF match the transition lengths in site.css.
+    // Scenes crossfade under a brief dark wash. FADE and HALF match the transition
+    // lengths in site.css.
     var FADE = 800;
     var HALF = 400;
     var changing = false;
@@ -142,7 +142,7 @@
       show(target);
       splash.classList.add("is-changing");
       window.setTimeout(function () {
-        // The text is hidden at the midpoint, so the caption changes unseen.
+        // The caption changes at the midpoint, when the wash is darkest.
         label();
         splash.classList.remove("is-changing");
         changing = false;
