@@ -300,6 +300,11 @@
             "caption": "Fifth floor plan"
           }
         ]
+      },
+      "film": {
+        "src": "/assets/video/the-shipwreck.mp4",
+        "w": 1080,
+        "h": 1080
       }
     },
     "performing-arts-centre": {

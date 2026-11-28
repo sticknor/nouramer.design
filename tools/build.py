@@ -262,6 +262,7 @@ def home():
     # The last value is the playback speed: the films are short, so they run slowed.
     scenes = [
         ("m33", "M33, Marsa Alam", "center 55%", 0.5),
+        ("the-shipwreck", "The Shipwreck, Al Alamain", "center 60%", 0.5),
         ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%", 0.7),
         ("student-housing", "Student Housing, Cairo", "center", 0.5),
     ]
@@ -274,6 +275,12 @@ def home():
             f'<div class="scene{active}" data-caption="Scene {n + 1:02d} — {label}" data-speed="{speed}" style="--focus: {position}">'
             f'{still}{film(slug, preload=preload)}</div>'
         )
+    scene_tabs = '<span class="seg"></span>'.join(
+        '<button type="button" data-scene-tab="{0}"{1} aria-selected="{2}">{3:02d}</button>'.format(
+            n, ' class="is-active"' if n == 0 else "", "true" if n == 0 else "false", n + 1
+        )
+        for n in range(len(scenes))
+    )
     client_door = CONTENT["client"]["residential"][0]
     sketch_door = sketch("colosseum")
     main = f"""
@@ -288,11 +295,7 @@ def home():
           <button class="scroll-cue" type="button">Scroll</button>
         </div>
         <div class="scene-controls">
-          <button type="button" data-scene-tab="0" class="is-active" aria-selected="true">01</button>
-          <span class="seg"></span>
-          <button type="button" data-scene-tab="1" aria-selected="false">02</button>
-          <span class="seg"></span>
-          <button type="button" data-scene-tab="2" aria-selected="false">03</button>
+          {scene_tabs}
           <button class="pause" type="button" aria-label="Pause scenes"><span class="icon-pause"></span><span class="icon-play"></span></button>
         </div>
       </div>
