@@ -1,0 +1,884 @@
+{
+  "projects": {
+    "m33": {
+      "hero": {
+        "src": "/assets/design/m33/hero.webp",
+        "w": 1024,
+        "h": 1024
+      },
+      "thumb": {
+        "src": "/assets/design/m33/thumb.webp",
+        "w": 800,
+        "h": 800
+      },
+      "alt": {
+        "src": "/assets/design/m33/thumb-alt.webp",
+        "w": 800,
+        "h": 800
+      },
+      "gallery": [
+        {
+          "src": "/assets/design/m33/render-1.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "src": "/assets/design/m33/render-2.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "src": "/assets/design/m33/render-3.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "src": "/assets/design/m33/render-4.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "src": "/assets/design/m33/render-5.webp",
+          "w": 1024,
+          "h": 1024
+        }
+      ],
+      "closing": {
+        "src": "/assets/design/m33/closing.webp",
+        "w": 1024,
+        "h": 1024
+      },
+      "diagrams": [
+        {
+          "src": "/assets/design/m33/diagram-1.webp",
+          "w": 439,
+          "h": 403,
+          "caption": "Concept"
+        },
+        {
+          "src": "/assets/design/m33/diagram-2.webp",
+          "w": 1241,
+          "h": 1600,
+          "caption": "Form generation"
+        },
+        {
+          "src": "/assets/design/m33/diagram-3.webp",
+          "w": 1024,
+          "h": 1024,
+          "caption": "Structural layers"
+        },
+        {
+          "src": "/assets/design/m33/diagram-4.webp",
+          "w": 875,
+          "h": 1024,
+          "caption": "Exploded isometric"
+        },
+        {
+          "src": "/assets/design/m33/diagram-5.webp",
+          "w": 1024,
+          "h": 1024,
+          "caption": "Environmental analysis"
+        },
+        {
+          "src": "/assets/design/m33/diagram-6.webp",
+          "w": 866,
+          "h": 511,
+          "caption": "Opening design"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/m33/elevation-1.webp",
+            "w": 2800,
+            "h": 410,
+            "caption": "Elevation 1"
+          },
+          {
+            "src": "/assets/design/m33/elevation-2.webp",
+            "w": 2800,
+            "h": 353,
+            "caption": "Elevation 2"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/m33/section-1.webp",
+            "w": 2800,
+            "h": 417,
+            "caption": "Section A–A"
+          },
+          {
+            "src": "/assets/design/m33/section-2.webp",
+            "w": 2800,
+            "h": 368,
+            "caption": "Section B–B"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/m33/plan-1.webp",
+            "w": 2800,
+            "h": 1509,
+            "caption": "Master plan"
+          },
+          {
+            "src": "/assets/design/m33/plan-2.webp",
+            "w": 2800,
+            "h": 1525,
+            "caption": "Site layout"
+          },
+          {
+            "src": "/assets/design/m33/plan-3.webp",
+            "w": 2800,
+            "h": 2702,
+            "caption": "Parking plan"
+          },
+          {
+            "src": "/assets/design/m33/plan-4.webp",
+            "w": 2800,
+            "h": 1535,
+            "caption": "Typical plan"
+          },
+          {
+            "src": "/assets/design/m33/plan-5.webp",
+            "w": 2800,
+            "h": 1527,
+            "caption": "Third floor plan"
+          }
+        ]
+      }
+    },
+    "the-shipwreck": {
+      "hero": {
+        "src": "/assets/design/the-shipwreck/hero.webp",
+        "w": 1264,
+        "h": 848
+      },
+      "thumb": {
+        "src": "/assets/design/the-shipwreck/thumb.webp",
+        "w": 800,
+        "h": 537
+      },
+      "alt": {
+        "src": "/assets/design/the-shipwreck/thumb-alt.webp",
+        "w": 800,
+        "h": 597
+      },
+      "gallery": [
+        {
+          "src": "/assets/design/the-shipwreck/render-1.webp",
+          "w": 1200,
+          "h": 896
+        },
+        {
+          "src": "/assets/design/the-shipwreck/render-2.webp",
+          "w": 1200,
+          "h": 896
+        },
+        {
+          "src": "/assets/design/the-shipwreck/render-3.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-shipwreck/render-4.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
+          "src": "/assets/design/the-shipwreck/render-5.webp",
+          "w": 1200,
+          "h": 896
+        },
+        {
+          "src": "/assets/design/the-shipwreck/render-6.webp",
+          "w": 1200,
+          "h": 896
+        }
+      ],
+      "closing": {
+        "src": "/assets/design/the-shipwreck/closing.webp",
+        "w": 2000,
+        "h": 1493
+      },
+      "diagrams": [
+        {
+          "src": "/assets/design/the-shipwreck/diagram-1.webp",
+          "w": 1600,
+          "h": 798,
+          "caption": "Site accessibility"
+        },
+        {
+          "src": "/assets/design/the-shipwreck/diagram-2.webp",
+          "w": 1600,
+          "h": 798,
+          "caption": "Environmental analysis"
+        },
+        {
+          "src": "/assets/design/the-shipwreck/diagram-3.webp",
+          "w": 1600,
+          "h": 798,
+          "caption": "Site views"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/the-shipwreck/elevation-1.webp",
+            "w": 2800,
+            "h": 783,
+            "caption": "Elevation 1"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/elevation-2.webp",
+            "w": 2800,
+            "h": 692,
+            "caption": "Elevation 2"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/the-shipwreck/section-1.webp",
+            "w": 2800,
+            "h": 1309,
+            "caption": "Section 1"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/section-2.webp",
+            "w": 2800,
+            "h": 1582,
+            "caption": "Section 2"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/the-shipwreck/plan-1.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "Master plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-2.webp",
+            "w": 2095,
+            "h": 2800,
+            "caption": "Parking plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-3.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "First floor plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-4.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "Second floor plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-5.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "Third floor plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-6.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "Fourth floor plan"
+          },
+          {
+            "src": "/assets/design/the-shipwreck/plan-7.webp",
+            "w": 2050,
+            "h": 2800,
+            "caption": "Fifth floor plan"
+          }
+        ]
+      }
+    },
+    "performing-arts-centre": {
+      "hero": {
+        "src": "/assets/design/performing-arts-centre/hero.webp",
+        "w": 1264,
+        "h": 848
+      },
+      "thumb": {
+        "src": "/assets/design/performing-arts-centre/thumb.webp",
+        "w": 800,
+        "h": 537
+      },
+      "alt": {
+        "src": "/assets/design/performing-arts-centre/thumb-alt.webp",
+        "w": 800,
+        "h": 537
+      },
+      "gallery": [
+        {
+          "src": "/assets/design/performing-arts-centre/render-1.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/render-2.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/render-3.webp",
+          "w": 1264,
+          "h": 848
+        }
+      ],
+      "closing": null,
+      "diagrams": [
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-1.webp",
+          "w": 942,
+          "h": 305,
+          "caption": "Concept"
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-2.webp",
+          "w": 1600,
+          "h": 1585,
+          "caption": "Site"
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-3.webp",
+          "w": 1190,
+          "h": 1492,
+          "caption": "Sun path and wind"
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-4.webp",
+          "w": 1192,
+          "h": 1563,
+          "caption": "Land use"
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-5.webp",
+          "w": 1257,
+          "h": 1272,
+          "caption": "Surrounding roads"
+        },
+        {
+          "src": "/assets/design/performing-arts-centre/diagram-6.webp",
+          "w": 1600,
+          "h": 1600,
+          "caption": "Dynamic unit"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/performing-arts-centre/elevation-1.webp",
+            "w": 2800,
+            "h": 1199,
+            "caption": "Elevation A"
+          },
+          {
+            "src": "/assets/design/performing-arts-centre/elevation-2.webp",
+            "w": 2800,
+            "h": 570,
+            "caption": "Elevation B"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/performing-arts-centre/section-1.webp",
+            "w": 2800,
+            "h": 988,
+            "caption": "Section A–A"
+          },
+          {
+            "src": "/assets/design/performing-arts-centre/section-2.webp",
+            "w": 2800,
+            "h": 1151,
+            "caption": "Section B–B"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/performing-arts-centre/plan-1.webp",
+            "w": 2800,
+            "h": 2190,
+            "caption": "Master plan"
+          },
+          {
+            "src": "/assets/design/performing-arts-centre/plan-2.webp",
+            "w": 2800,
+            "h": 2175,
+            "caption": "First floor plan"
+          }
+        ]
+      }
+    },
+    "the-green-everest": {
+      "hero": {
+        "src": "/assets/design/the-green-everest/hero.webp",
+        "w": 1264,
+        "h": 848
+      },
+      "thumb": {
+        "src": "/assets/design/the-green-everest/thumb.webp",
+        "w": 800,
+        "h": 537
+      },
+      "alt": null,
+      "gallery": [],
+      "closing": null,
+      "diagrams": [
+        {
+          "src": "/assets/design/the-green-everest/diagram-1.webp",
+          "w": 1600,
+          "h": 912,
+          "caption": "Form generation and structure"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/the-green-everest/elevation-1.webp",
+            "w": 1211,
+            "h": 2800,
+            "caption": "Elevation 1"
+          },
+          {
+            "src": "/assets/design/the-green-everest/elevation-2.webp",
+            "w": 1073,
+            "h": 2800,
+            "caption": "Elevation 2"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/the-green-everest/section-1.webp",
+            "w": 1361,
+            "h": 2800,
+            "caption": "Section A–A"
+          },
+          {
+            "src": "/assets/design/the-green-everest/section-2.webp",
+            "w": 1253,
+            "h": 2800,
+            "caption": "Section B–B"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/the-green-everest/plan-1.webp",
+            "w": 1003,
+            "h": 979,
+            "caption": "Site layout"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-2.webp",
+            "w": 2518,
+            "h": 2800,
+            "caption": "Ground floor plan"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-3.webp",
+            "w": 2189,
+            "h": 2800,
+            "caption": "First floor plan"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-4.webp",
+            "w": 2256,
+            "h": 2800,
+            "caption": "Second floor plan"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-5.webp",
+            "w": 2800,
+            "h": 1497,
+            "caption": "Tower floors 1 and 8"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-6.webp",
+            "w": 2800,
+            "h": 1464,
+            "caption": "Tower floors 16 and 32"
+          }
+        ]
+      }
+    },
+    "student-housing": {
+      "hero": {
+        "src": "/assets/design/student-housing/hero.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      "thumb": {
+        "src": "/assets/design/student-housing/thumb.webp",
+        "w": 800,
+        "h": 533
+      },
+      "alt": {
+        "src": "/assets/design/student-housing/thumb-alt.webp",
+        "w": 800,
+        "h": 533
+      },
+      "gallery": [
+        {
+          "src": "/assets/design/student-housing/render-1.webp",
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "src": "/assets/design/student-housing/render-2.webp",
+          "w": 2000,
+          "h": 1333
+        },
+        {
+          "src": "/assets/design/student-housing/render-3.webp",
+          "w": 2000,
+          "h": 1333
+        }
+      ],
+      "closing": {
+        "src": "/assets/design/student-housing/closing.webp",
+        "w": 2000,
+        "h": 1333
+      },
+      "diagrams": [
+        {
+          "src": "/assets/design/student-housing/diagram-1.webp",
+          "w": 1164,
+          "h": 1600,
+          "caption": "Site map"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-2.webp",
+          "w": 1600,
+          "h": 1057,
+          "caption": "Site analysis of form"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-3.webp",
+          "w": 1490,
+          "h": 1600,
+          "caption": "Form generation"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-4.webp",
+          "w": 1133,
+          "h": 1600,
+          "caption": "Functional diagram"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-5.webp",
+          "w": 1133,
+          "h": 1600,
+          "caption": "Circulation diagram"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-6.webp",
+          "w": 762,
+          "h": 422,
+          "caption": "Unit model"
+        },
+        {
+          "src": "/assets/design/student-housing/diagram-7.webp",
+          "w": 1600,
+          "h": 612,
+          "caption": "Unit plan and section"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/student-housing/elevation-1.webp",
+            "w": 2800,
+            "h": 1054,
+            "caption": "Elevation A"
+          },
+          {
+            "src": "/assets/design/student-housing/elevation-2.webp",
+            "w": 2800,
+            "h": 1766,
+            "caption": "Elevation B"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/student-housing/section-1.webp",
+            "w": 2800,
+            "h": 1034,
+            "caption": "Section A–A"
+          },
+          {
+            "src": "/assets/design/student-housing/section-2.webp",
+            "w": 2800,
+            "h": 1819,
+            "caption": "Section B–B"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/student-housing/plan-1.webp",
+            "w": 1611,
+            "h": 2800,
+            "caption": "Ground floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-2.webp",
+            "w": 1531,
+            "h": 2800,
+            "caption": "First floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-3.webp",
+            "w": 1564,
+            "h": 2800,
+            "caption": "Second floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-4.webp",
+            "w": 1560,
+            "h": 2800,
+            "caption": "Third floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-5.webp",
+            "w": 1590,
+            "h": 2800,
+            "caption": "Fourth floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-6.webp",
+            "w": 1548,
+            "h": 2800,
+            "caption": "Fifth floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-7.webp",
+            "w": 1562,
+            "h": 2800,
+            "caption": "Sixth floor plan"
+          },
+          {
+            "src": "/assets/design/student-housing/plan-8.webp",
+            "w": 1608,
+            "h": 2800,
+            "caption": "Seventh floor plan"
+          }
+        ]
+      }
+    }
+  },
+  "client": {
+    "residential": [
+      {
+        "src": "/assets/client-work/residential-01.webp",
+        "w": 1500,
+        "h": 1340,
+        "caption": "Living room"
+      },
+      {
+        "src": "/assets/client-work/residential-02.webp",
+        "w": 1500,
+        "h": 1340,
+        "caption": "Living room"
+      },
+      {
+        "src": "/assets/client-work/residential-03.webp",
+        "w": 1600,
+        "h": 1073,
+        "caption": "Living and dining"
+      },
+      {
+        "src": "/assets/client-work/residential-04.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Living room"
+      },
+      {
+        "src": "/assets/client-work/residential-05.webp",
+        "w": 1600,
+        "h": 900,
+        "caption": "Dining room"
+      },
+      {
+        "src": "/assets/client-work/residential-06.webp",
+        "w": 1600,
+        "h": 1600,
+        "caption": "Dining room"
+      },
+      {
+        "src": "/assets/client-work/residential-07.webp",
+        "w": 1280,
+        "h": 1144,
+        "caption": "Bedroom"
+      },
+      {
+        "src": "/assets/client-work/residential-08.webp",
+        "w": 1600,
+        "h": 1600,
+        "caption": "Bedroom"
+      },
+      {
+        "src": "/assets/client-work/residential-09.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Bedroom"
+      },
+      {
+        "src": "/assets/client-work/residential-10.webp",
+        "w": 1600,
+        "h": 1531,
+        "caption": "Children’s bedroom"
+      }
+    ],
+    "healthcare": [
+      {
+        "src": "/assets/client-work/healthcare-01.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Reception"
+      },
+      {
+        "src": "/assets/client-work/healthcare-02.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Reception"
+      },
+      {
+        "src": "/assets/client-work/healthcare-03.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Waiting area"
+      },
+      {
+        "src": "/assets/client-work/healthcare-04.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Waiting area"
+      },
+      {
+        "src": "/assets/client-work/healthcare-05.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Waiting area"
+      },
+      {
+        "src": "/assets/client-work/healthcare-06.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Consultation room"
+      },
+      {
+        "src": "/assets/client-work/healthcare-07.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Consultation room"
+      },
+      {
+        "src": "/assets/client-work/healthcare-08.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Consultation room"
+      },
+      {
+        "src": "/assets/client-work/healthcare-09.webp",
+        "w": 1500,
+        "h": 1340,
+        "caption": "Consultation room"
+      },
+      {
+        "src": "/assets/client-work/healthcare-10.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Consultation room"
+      },
+      {
+        "src": "/assets/client-work/healthcare-11.webp",
+        "w": 1264,
+        "h": 848,
+        "caption": "Treatment room"
+      }
+    ]
+  },
+  "sketches": [
+    {
+      "src": "/assets/sketches/sultan-hassan-mosque.webp",
+      "w": 1140,
+      "h": 820,
+      "caption": "Sultan Hassan Mosque"
+    },
+    {
+      "src": "/assets/sketches/notre-dame.webp",
+      "w": 1048,
+      "h": 1479,
+      "caption": "Notre-Dame"
+    },
+    {
+      "src": "/assets/sketches/colosseum.webp",
+      "w": 1600,
+      "h": 1010,
+      "caption": "Colosseum"
+    },
+    {
+      "src": "/assets/sketches/qalawun-complex.webp",
+      "w": 1248,
+      "h": 886,
+      "caption": "Qalawun Complex"
+    },
+    {
+      "src": "/assets/sketches/sagrada-familia-trevi.webp",
+      "w": 1600,
+      "h": 1021,
+      "caption": "Sagrada Família and Trevi Fountain"
+    },
+    {
+      "src": "/assets/sketches/sabil.webp",
+      "w": 1074,
+      "h": 772,
+      "caption": "Sabil"
+    },
+    {
+      "src": "/assets/sketches/mohamed-ali.webp",
+      "w": 1014,
+      "h": 723,
+      "caption": "Mohamed Ali"
+    },
+    {
+      "src": "/assets/sketches/taj-mahal-arc-big-ben.webp",
+      "w": 1600,
+      "h": 1290,
+      "caption": "Taj Mahal, Arc de Triomphe and Big Ben"
+    },
+    {
+      "src": "/assets/sketches/wikala.webp",
+      "w": 1148,
+      "h": 828,
+      "caption": "Wikala"
+    },
+    {
+      "src": "/assets/sketches/salsabil.webp",
+      "w": 898,
+      "h": 848,
+      "caption": "Salsabil"
+    },
+    {
+      "src": "/assets/sketches/basuna-mosque.webp",
+      "w": 1094,
+      "h": 796,
+      "caption": "Basuna Mosque"
+    },
+    {
+      "src": "/assets/sketches/minarets.webp",
+      "w": 630,
+      "h": 432,
+      "caption": "Minaret studies"
+    },
+    {
+      "src": "/assets/sketches/minaret.webp",
+      "w": 997,
+      "h": 718,
+      "caption": "Minaret study"
+    }
+  ]
+}

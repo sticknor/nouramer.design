@@ -43,7 +43,13 @@
       link.addEventListener("click", closeMenu);
       link.addEventListener("mouseenter", function () {
         var caption = document.querySelector("[data-preview-caption]");
+        var image = document.querySelector("[data-preview-image]");
         if (caption && link.dataset.preview) caption.textContent = link.dataset.preview;
+        if (image && link.hasAttribute("data-preview-img")) {
+          var src = link.getAttribute("data-preview-img");
+          image.hidden = !src;
+          if (src) image.setAttribute("src", src);
+        }
       });
     });
     var expander = menu.querySelector(".menu-expand");
@@ -222,11 +228,17 @@
     viewer.querySelectorAll(".drawing").forEach(function (drawing) {
       drawing.addEventListener("click", function () {
         var panel = drawing.parentElement;
+        // Full-width drawings are already at their largest.
+        if (panel.classList.contains("is-wide")) return;
         var zoomed = drawing.classList.contains("is-zoomed");
         panel.querySelectorAll(".drawing").forEach(function (item) {
           item.classList.remove("is-zoomed");
         });
         drawing.classList.toggle("is-zoomed", !zoomed);
+        if (!zoomed) {
+          var top = drawing.getBoundingClientRect().top + window.scrollY - 96;
+          window.scrollTo({ top: top, behavior: reduced ? "auto" : "smooth" });
+        }
       });
     });
   });

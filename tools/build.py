@@ -1,0 +1,752 @@
+#!/usr/bin/env python3
+"""Builds every page of the site. Run `python3 tools/build.py` from anywhere.
+
+Images and their captions are listed in tools/content.json.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = json.loads((ROOT / "tools" / "content.json").read_text())
+EMAIL = "nouryassersamer@gmail.com"
+PHONE = "+1 (412) 868-8553"
+TEL = "+14128688553"
+MAILTO = f"mailto:{EMAIL}?subject=Schematic%20drawings%20access"
+LOCK = (
+    '<svg class="lock" viewBox="0 0 12 14" aria-hidden="true">'
+    '<rect x="1.5" y="6" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>'
+    '<path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.2"/>'
+    "</svg>"
+)
+
+PROJECTS = [
+    {
+        "slug": "m33",
+        "num": "01",
+        "title": "M33",
+        "programme": "Marine Research Facility",
+        "location": "Marsa Alam, Egypt",
+        "type": "Research",
+        "key": "research",
+        "year": "2023",
+        "kind": "Academic",
+        "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop",
+        "lead": "A research facility caught between two states — gliding above the land and diving toward the water.",
+        "sheets": "Plans · Sections · Details · 8 sheets",
+    },
+    {
+        "slug": "the-shipwreck",
+        "num": "02",
+        "title": "The Shipwreck",
+        "programme": "Cinema Complex",
+        "location": "Al Alamain, Egypt",
+        "type": "Cultural",
+        "key": "cultural",
+        "year": "—",
+        "kind": "Academic",
+        "software": "—",
+        "lead": "Concept line to come.",
+        "sheets": "Plans · Sections · Details",
+    },
+    {
+        "slug": "performing-arts-centre",
+        "num": "03",
+        "title": "Performing Arts Centre",
+        "programme": "Cultural Centre",
+        "location": "Port Said, Egypt",
+        "type": "Cultural",
+        "key": "cultural",
+        "year": "—",
+        "kind": "Academic",
+        "software": "—",
+        "lead": "Concept line to come.",
+        "sheets": "Plans · Sections · Details",
+    },
+    {
+        "slug": "the-green-everest",
+        "num": "04",
+        "title": "The Green Everest",
+        "programme": "Spec HQ &amp; Mall",
+        "location": "New Capital, Egypt",
+        "type": "High-rise",
+        "key": "high-rise",
+        "year": "—",
+        "kind": "Academic",
+        "software": "—",
+        "lead": "Concept line to come.",
+        "sheets": "Plans · Sections · Details",
+    },
+    {
+        "slug": "student-housing",
+        "num": "05",
+        "title": "Student Housing",
+        "programme": "Dormitory Complex",
+        "location": "Cairo, Egypt",
+        "type": "Residential",
+        "key": "residential",
+        "year": "—",
+        "kind": "Academic",
+        "software": "—",
+        "lead": "Concept line to come.",
+        "sheets": "Plans · Sections · Details",
+    },
+]
+
+
+def img(item, alt, eager=False, style=""):
+    """An <img> tag for an entry from content.json."""
+    loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    style_attr = f' style="{style}"' if style else ""
+    return (
+        f'<img src="{item["src"]}" width="{item["w"]}" height="{item["h"]}" '
+        f'alt="{alt}" {loading} decoding="async"{style_attr}>'
+    )
+
+
+def images(slug):
+    return CONTENT["projects"][slug]
+
+
+def sketch(name):
+    for item in CONTENT["sketches"]:
+        if item["src"].endswith(f"/{name}.webp"):
+            return item
+    raise KeyError(name)
+
+
+def page(title, description, body_class, current, main):
+    preview = {
+        "design": images("m33")["thumb"]["src"],
+        "client": CONTENT["client"]["residential"][0]["src"],
+        "residential": CONTENT["client"]["residential"][0]["src"],
+        "healthcare": CONTENT["client"]["healthcare"][0]["src"],
+        "sketches": sketch("colosseum")["src"],
+    }
+    nav = [
+        ("design", "/design/", "Design"),
+        ("client", "/client-work/", "Client Work"),
+        ("schematic", "/schematic-drawings/", f"Schematic Drawings{LOCK}"),
+        ("sketches", "/sketches/", "Sketches"),
+        ("about", "/about/", "About"),
+    ]
+    links = []
+    for key, href, label in nav:
+        current_attr = ' aria-current="page"' if key == current else ""
+        klass = ' class="nav-gated"' if key == "schematic" else ""
+        links.append(f'<a href="{href}" data-nav="{key}"{klass}{current_attr}>{label}</a>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{description}">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{{if(sessionStorage.getItem("nouramer-gate")==="open")document.documentElement.classList.add("is-unlocked");}}catch(e){{}}</script>
+</head>
+<body class="{body_class}">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="wordmark" href="/">Nour Amer</a>
+      <nav class="primary-nav" aria-label="Primary">{''.join(links)}</nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    </div>
+  </header>
+  <div id="site-menu" class="menu" hidden>
+    <nav class="menu-list" aria-label="Sections">
+      <a class="menu-link" href="/design/" data-preview="Design — five projects" data-preview-img="{preview['design']}">Design <span class="menu-count">05</span></a>
+      <div class="menu-client">
+        <a class="menu-link" href="/client-work/" data-preview="Client Work — residential and healthcare" data-preview-img="{preview['client']}">Client Work</a>
+        <button class="menu-expand" type="button" aria-expanded="false" aria-controls="menu-client-sub">Client Work</button>
+        <div id="menu-client-sub" class="menu-sub">
+          <a href="/client-work/#residential" data-preview="Residential interiors" data-preview-img="{preview['residential']}">Residential</a>
+          <a href="/client-work/#healthcare" data-preview="Healthcare interiors" data-preview-img="{preview['healthcare']}">Healthcare</a>
+        </div>
+      </div>
+      <a class="menu-link is-gated" href="/schematic-drawings/" data-preview="Schematic Drawings — available to reviewers" data-preview-img="">Schematic Drawings {LOCK}</a>
+      <a class="menu-link" href="/sketches/" data-preview="Sketches — personal studies" data-preview-img="{preview['sketches']}">Sketches</a>
+      <a class="menu-link" href="/about/" data-preview="About — practice, resume, contact" data-preview-img="">About</a>
+    </nav>
+    <figure class="menu-preview">
+      <div class="preview-frame"><img src="{preview['design']}" alt="" data-preview-image loading="lazy" decoding="async"></div>
+      <figcaption data-preview-caption>Design — five projects</figcaption>
+    </figure>
+    <div class="menu-contact">
+      <p>
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+        <a href="tel:{TEL}">{PHONE}</a>
+        <span>LinkedIn</span>
+      </p>
+      <a href="/files/nour-amer-resume.pdf">Resume PDF</a>
+    </div>
+  </div>
+  <main id="content">
+{main}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">Nour Amer</p>
+        <p class="footer-cred">Architect<br>LEED Green Associate<br>Master’s candidate in Architecture<br>Based in NYC</p>
+      </div>
+      <div>
+        <p class="label footer-label">Index</p>
+        <a href="/design/">Design</a>
+        <a href="/client-work/">Client Work</a>
+        <a href="/schematic-drawings/">Schematic Drawings</a>
+        <a href="/sketches/">Sketches</a>
+      </div>
+      <div>
+        <p class="label footer-label">About</p>
+        <a href="/about/">About</a>
+        <a href="/about/#contact">Contact</a>
+        <a href="mailto:{EMAIL}">{EMAIL}</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
+</html>
+"""
+
+
+def thumb_pair(project):
+    """Project thumbnail, with a second render that shows on hover when there is one."""
+    pics = images(project["slug"])
+    out = f'<span class="ph">{img(pics["thumb"], project["title"])}</span>'
+    if pics["alt"]:
+        out += f'<span class="ph ph-alt" aria-hidden="true">{img(pics["alt"], "")}</span>'
+    return out
+
+
+def write(rel, html):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(html)
+    print(rel)
+
+
+def home():
+    cards = []
+    for project in PROJECTS[:3]:
+        cards.append(
+            f"""<a class="feature" href="/design/{project['slug']}/">
+          <span class="media">{thumb_pair(project)}</span>
+          <span class="feature-meta"><span class="num">{project['num']}</span><span><strong>{project['title']}</strong><em>{project['programme']}, {project['location']}</em></span></span>
+        </a>"""
+        )
+    # Poster stills for the three splash scenes; film can be added to each <video> later.
+    scenes = [
+        ("m33", "M33, Marsa Alam", "center 55%"),
+        ("the-shipwreck", "The Shipwreck, Al Alamain", "64% 42%"),
+        ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%"),
+    ]
+    stills = []
+    for n, (slug, label, position) in enumerate(scenes):
+        active = " is-active" if n == 0 else ""
+        still = img(images(slug)["hero"], label, eager=n == 0, style=f"object-position: {position}")
+        stills.append(
+            f'<div class="scene{active}"><div class="scene-still scene-still-{n + 1}"></div>{still}'
+            f'<video muted playsinline loop preload="none"></video></div>'
+        )
+    client_door = CONTENT["client"]["residential"][0]
+    sketch_door = sketch("colosseum")
+    main = f"""
+    <section class="splash" aria-label="Selected scenes">
+      <div class="scenes">
+        {''.join(stills)}
+      </div>
+      <div class="splash-ui wrap">
+        <div class="splash-copy">
+          <p class="label" id="scene-caption">Scene 01 — M33, Marsa Alam</p>
+          <h1>New main headline — copy to come</h1>
+          <button class="scroll-cue" type="button">Scroll</button>
+        </div>
+        <div class="scene-controls">
+          <button type="button" data-scene-tab="0" class="is-active" aria-selected="true">01</button>
+          <span class="seg"></span>
+          <button type="button" data-scene-tab="1" aria-selected="false">02</button>
+          <span class="seg"></span>
+          <button type="button" data-scene-tab="2" aria-selected="false">03</button>
+          <button class="pause" type="button" aria-label="Pause scenes"><span class="icon-pause"></span><span class="icon-play"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="practice wrap" id="practice">
+      <p class="label">Practice</p>
+      <p class="statement">Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.</p>
+      <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/about/#contact">Contact</a></p>
+    </section>
+    <section class="section wrap">
+      <div class="section-head">
+        <h2>Selected Design</h2>
+        <a class="more" href="/design/">View all 05</a>
+      </div>
+      <div class="features">
+        {''.join(cards)}
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="doors">
+        <a class="door" href="/client-work/">
+          <div class="door-media">{img(client_door, "Residential interior")}</div>
+          <div class="door-copy"><h2>Client Work</h2><p>Residential / Healthcare</p></div>
+        </a>
+        <a class="door" href="/sketches/">
+          <div class="door-media">{img(sketch_door, "Sketch of the Colosseum")}</div>
+          <div class="door-copy"><h2>Sketches</h2><p>Studies and observations</p></div>
+        </a>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="teaser-card">
+        <p class="label">Schematic Drawings {LOCK}</p>
+        <p>Construction-level plans, sections and details are available to reviewers on request.</p>
+        <div class="teaser-actions">
+          <a class="btn btn-ghost" href="{MAILTO}">Request access</a>
+          <a href="/schematic-drawings/">Enter password</a>
+        </div>
+      </div>
+    </section>
+"""
+    write("index.html", page(
+        "Nour Amer",
+        "Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.",
+        "home",
+        "home",
+        main,
+    ))
+
+
+def design_index():
+    rows = []
+    for project in PROJECTS:
+        rows.append(
+            f"""<a class="row" href="/design/{project['slug']}/" data-type="{project['key']}">
+          <span class="num">{project['num']}</span>
+          <span class="thumb">{thumb_pair(project)}</span>
+          <span class="name"><strong>{project['title']}</strong></span>
+          <span class="meta programme">{project['programme']}</span>
+          <span class="meta where">{project['location']}</span>
+          <span class="meta kind">{project['type']}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>"""
+        )
+    main = f"""
+    <section class="page-intro wrap">
+      <p class="label">Index / Design</p>
+      <h1 class="page-title">Design</h1>
+      <p class="lede">Five academic projects — research, cultural, high-rise and residential — each documented from concept to drawing set.</p>
+    </section>
+    <section class="wrap" data-filter-group>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="is-active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="research" aria-pressed="false">Research</button>
+        <button type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
+        <button type="button" data-filter="high-rise" aria-pressed="false">High-rise</button>
+        <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
+      </div>
+      <div class="sheet-head"><span>No.</span><span></span><span>Project</span><span>Programme</span><span>Location</span><span>Type</span><span></span></div>
+      <div class="sheet">
+        {''.join(rows)}
+      </div>
+    </section>
+"""
+    write("design/index.html", page(
+        "Design — Nour Amer",
+        "Five academic projects by Nour Amer, from research and cultural work to high-rise and residential.",
+        "page",
+        "design",
+        main,
+    ))
+
+
+def project_page(index):
+    project = PROJECTS[index]
+    prev = PROJECTS[(index - 1) % len(PROJECTS)]
+    nxt = PROJECTS[(index + 1) % len(PROJECTS)]
+    pics = images(project["slug"])
+    title = project["title"]
+
+    # Gallery: one large lead image, then the rest in rows sized by how many there are.
+    gallery = pics["gallery"]
+    count = len(gallery)
+    shapes = {
+        1: ["is-full"],
+        2: ["is-half", "is-half"],
+        3: ["is-lead", "", ""],
+        4: ["is-lead", "", "", "is-full"],
+        5: ["is-lead", "", "", "is-half", "is-half"],
+        6: ["is-lead", "", "", "", "", ""],
+    }.get(count, [""] * count)
+    ratios = sorted(item["w"] / item["h"] for item in gallery)
+    middle = ratios[len(ratios) // 2] if ratios else 1.5
+    ratio = "1 / 1" if middle < 1.15 else "4 / 3" if middle < 1.42 else "3 / 2"
+    renders = "".join(
+        f'<figure class="render {shape}">{img(item, f"{title} render {i + 1}")}</figure>'
+        for i, (item, shape) in enumerate(zip(gallery, shapes))
+    )
+    gallery_section = f"""
+    <section class="block wrap" id="gallery">
+      <h2>Gallery</h2>
+      <div class="gallery" style="--ratio: {ratio}">{renders}</div>
+    </section>""" if gallery else ""
+    gallery_link = '<a href="#gallery">Gallery</a>' if gallery else ""
+
+    diagram_class = "diagrams" + (f" n{len(pics['diagrams'])}" if len(pics["diagrams"]) <= 3 else "")
+    diagrams = "".join(
+        '<figure class="diagram">{}<figcaption>{}</figcaption></figure>'.format(
+            img(item, title + ": " + item["caption"]), item["caption"]
+        )
+        for item in pics["diagrams"]
+    )
+
+    def panel(name):
+        items = pics["drawings"][name]
+        shapes = sorted(item["w"] / item["h"] for item in items)
+        typical = shapes[len(shapes) // 2]
+        # Long elevations run full width; tall sheets sit four across; the rest two across.
+        layout = " is-wide" if typical > 2.2 else " is-tall" if typical < 0.85 else ""
+        hint = "" if layout == " is-wide" else " — click to zoom"
+        buttons = "".join(
+            """<button class="drawing" type="button">
+            <span class="plate">{}</span>
+            <span class="caption">{}{}</span>
+          </button>""".format(img(item, title + ": " + item["caption"]), item["caption"], hint)
+            for item in items
+        )
+        active = " is-active" if name == "elevations" else ""
+        return f'<div class="draw-panel{layout}{active}" data-panel="{name}">{buttons}</div>'
+
+    closing = f"""
+    <div class="closing wrap">
+      {img(pics["closing"], f"{title} render")}
+    </div>""" if pics["closing"] else ""
+
+    main = f"""
+    <section class="hero">
+      <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}</div>
+      <div class="hero-copy wrap">
+        <p class="label">{project['num']} / 05</p>
+        <h1>{project['title']}</h1>
+        <p class="sub">{project['programme']}</p>
+      </div>
+    </section>
+    <div class="project-body wrap">
+      <aside class="facts">
+        <p class="fact"><span class="label">Location</span>{project['location']}</p>
+        <p class="fact"><span class="label">Type</span>{project['type']}</p>
+        <p class="fact"><span class="label">Year</span>{project['year']}</p>
+        <p class="fact"><span class="label">Status</span>{project['kind']}</p>
+        <p class="fact"><span class="label">Software</span>{project['software']}</p>
+        <nav aria-label="On this page">
+          <span class="label">On this page</span>
+          {gallery_link}
+          <a href="#concept">Concept</a>
+          <a href="#drawings">Drawings</a>
+        </nav>
+      </aside>
+      <div>
+        <p class="lead">{project['lead']}</p>
+        <div class="cols">
+          <p>Description to come.</p>
+          <p>Description to come.</p>
+        </div>
+      </div>
+    </div>{gallery_section}
+    <section class="block wrap" id="concept">
+      <h2>Concept &amp; process</h2>
+      <div class="{diagram_class}">{diagrams}</div>
+    </section>
+    <section class="drawings" id="drawings" data-tabs>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Drawings</h2>
+          <div class="tabs" role="tablist" aria-label="Drawing type">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-tab="elevations">Elevations</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="sections">Sections</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="plans">Plans</button>
+          </div>
+        </div>
+        {panel("elevations")}
+        {panel("sections")}
+        {panel("plans")}
+      </div>
+    </section>{closing}
+    <nav class="pager wrap" aria-label="Projects">
+      <a href="/design/{prev['slug']}/"><span class="ph" aria-hidden="true">{img(images(prev['slug'])['thumb'], "")}</span><span><span class="label">Previous</span><strong>← {prev['title']}</strong></span></a>
+      <a href="/design/{nxt['slug']}/"><span><span class="label">Next</span><strong>{nxt['title']} →</strong></span><span class="ph" aria-hidden="true">{img(images(nxt['slug'])['thumb'], "")}</span></a>
+    </nav>
+"""
+    write(f"design/{project['slug']}/index.html", page(
+        f"{project['title']} — Nour Amer",
+        f"{project['title']}, {project['programme']} in {project['location']}.",
+        "page",
+        "design",
+        main,
+    ))
+
+
+def client_work():
+    residential = CONTENT["client"]["residential"]
+    healthcare = CONTENT["client"]["healthcare"]
+
+    def gallery(anchor, title, captions):
+        items = "".join(
+            '<article class="rail-item"><div class="ph">{}</div><p class="caption">{}</p></article>'.format(
+                img(item, title + " interior: " + item["caption"].lower()), item["caption"]
+            )
+            for item in captions
+        )
+        return f"""
+    <section class="rail-block wrap" id="{anchor}" data-rail>
+      <div class="rail-head">
+        <div>
+          <h2>{title}</h2>
+          <p class="label">{len(captions)} renders</p>
+        </div>
+        <div class="rail-nav">
+          <span class="counter"></span>
+          <button type="button" data-dir="-1" aria-label="Previous {title} renders" disabled>←</button>
+          <button type="button" data-dir="1" aria-label="Next {title} renders">→</button>
+        </div>
+      </div>
+      <div class="rail">{items}</div>
+      <div class="rail-progress" aria-hidden="true"><span></span></div>
+    </section>"""
+
+    main = f"""
+    <section class="page-intro wrap">
+      <p class="label">Index / Client work</p>
+      <h1 class="page-title">Client Work</h1>
+      <p class="lede">Interiors delivered for private clients since 2022 — homes shaped by their stories, and clinics organized for care.</p>
+    </section>
+    {gallery("residential", "Residential", residential)}
+    {gallery("healthcare", "Healthcare", healthcare)}
+"""
+    write("client-work/index.html", page(
+        "Client Work — Nour Amer",
+        "Residential and healthcare interiors by Nour Amer.",
+        "page",
+        "client",
+        main,
+    ))
+
+
+def schematics():
+    sets = []
+    for project in PROJECTS:
+        thumbs = "".join(
+            f'<figure><span class="ph" role="img" aria-label="{label}"></span><span class="sheet-label">{label}</span></figure>'
+            for label in ("Master plan", "Typical plan", "Section", "Detail")
+        )
+        sets.append(
+            f"""<article class="set">
+        <div>
+          <p class="num">{project['num']}</p>
+          <h3>{project['title']}</h3>
+          <p>{project['programme']}</p>
+          <p class="meta">{project['sheets']}</p>
+          <a href="/files/schematics/{project['slug']}.pdf">Download set PDF</a>
+        </div>
+        <div class="sheets">{thumbs}</div>
+      </article>"""
+        )
+    groups = []
+    for key, label in (("plans", "Plans"), ("sections", "Sections"), ("details", "Details")):
+        cards = "".join(
+            f'<figure><span class="ph" role="img" aria-label="{project["title"]} {label[:-1].lower()}"></span><figcaption class="caption">{project["title"]}</figcaption></figure>'
+            for project in PROJECTS
+        )
+        groups.append(f'<div class="type-grid" data-view-panel="{key}" hidden>{cards}</div>')
+    main = f"""
+    <div class="gate" data-gate>
+      <div class="gate-bg" aria-hidden="true"></div>
+      <div class="gate-card">
+        <p class="label">Reviewers</p>
+        <h1>Schematic Drawings</h1>
+        <p class="note">Detailed plans, sections and construction drawings are shared with firms and reviewers. Enter the password from your invitation.</p>
+        <form>
+          <label class="label" for="gate-password">Password</label>
+          <input class="field" id="gate-password" name="password" type="password" autocomplete="off" required>
+          <p class="gate-error" role="status"></p>
+          <button class="btn btn-block" type="submit">Unlock</button>
+        </form>
+        <a class="request" href="{MAILTO}">Request Access →</a>
+      </div>
+    </div>
+    <div class="library" id="library">
+      <section class="page-intro wrap">
+        <p class="label">Index / Schematic drawings</p>
+        <h1 class="page-title">Schematic Drawings</h1>
+        <p class="lede">Construction sets for the academic projects. Download a full PDF, or browse sheets by project and by drawing type.</p>
+      </section>
+      <div class="wrap" data-view-group>
+        <div class="view-bar">
+          <div class="filters" role="group" aria-label="Browse drawings">
+            <button type="button" class="is-active" data-view="project" aria-pressed="true">By project</button>
+            <button type="button" data-view="plans" aria-pressed="false">Plans</button>
+            <button type="button" data-view="sections" aria-pressed="false">Sections</button>
+            <button type="button" data-view="details" aria-pressed="false">Details</button>
+          </div>
+          <button class="lock-session" type="button" data-lock>Lock this session</button>
+        </div>
+        <div data-view-panel="project">{''.join(sets)}</div>
+        {''.join(groups)}
+      </div>
+    </div>
+"""
+    write("schematic-drawings/index.html", page(
+        "Schematic Drawings — Nour Amer",
+        "Password-protected schematic drawings by Nour Amer.",
+        "page",
+        "schematic",
+        main,
+    ))
+
+
+def sketches():
+    cards = "".join(
+        '<figure class="sketch">{}<figcaption class="caption">{}</figcaption></figure>'.format(
+            img(item, "Sketch: " + item["caption"]), item["caption"]
+        )
+        for item in CONTENT["sketches"]
+    )
+    main = f"""
+    <section class="sketch-intro wrap">
+      <div>
+        <p class="label">Index / Sketches</p>
+        <h1 class="page-title">Sketches</h1>
+      </div>
+      <p class="quote">“Perspective is more than how we see a space — it is how we perceive, interpret, experience, and ultimately shape it through design.”</p>
+    </section>
+    <section class="wrap">
+      <div class="masonry">{cards}</div>
+    </section>
+"""
+    write("sketches/index.html", page(
+        "Sketches — Nour Amer",
+        "Personal sketches by Nour Amer.",
+        "page",
+        "sketches",
+        main,
+    ))
+
+
+def dots(level):
+    marks = "".join('<i class="on"></i>' if i < level else "<i></i>" for i in range(5))
+    names = {5: "Advanced", 4: "Proficient", 3: "Familiar"}
+    return f'<span class="dots" role="img" aria-label="{names.get(level, "Level")}">{marks}</span>'
+
+
+def skill(name, level):
+    return f'<p class="skill"><span>{name}</span>{dots(level)}</p>'
+
+
+def about():
+    skills = f"""
+      <div>
+        <p class="label">Modeling &amp; BIM</p>
+        {skill("Rhino", 5)}
+        {skill("Revit", 5)}
+        {skill("AutoCAD", 4)}
+        {skill("SketchUp", 4)}
+        {skill("3ds Max", 3)}
+      </div>
+      <div>
+        <p class="label">Visualization</p>
+        {skill("Lumion", 4)}
+        {skill("Enscape", 4)}
+        {skill("V-Ray", 4)}
+        {skill("Corona", 3)}
+      </div>
+      <div>
+        <p class="label">Graphics</p>
+        {skill("Photoshop", 5)}
+        {skill("InDesign", 4)}
+        {skill("Illustrator", 4)}
+      </div>
+      <div>
+        <p class="label">Languages</p>
+        <p class="skill"><span>English</span><span class="lang">Full command</span></p>
+        <p class="skill"><span>French</span><span class="lang">Second language</span></p>
+        <p class="skill"><span>Arabic</span><span class="lang">Mother tongue</span></p>
+      </div>
+"""
+    entries = [
+        ("Now", "Master’s in Architecture", "University name · In progress", True),
+        ("2024–2026", "Architect", "LEED Green Associate", True),
+        ("2023–2024", "Teaching Assistant", "Architecture studio, Egypt", False),
+        ("2024", "Published paper", "Journal name to come", False),
+        ("2022–", "Freelance Architect &amp; Interior Designer", "Residential and healthcare studios", False),
+        ("Year", "B.Sc. Architectural Engineering", "University name", False),
+    ]
+    items = []
+    for when, role, org, _photo in entries:
+        items.append(
+            f"""<li>
+        <p class="label">{when}</p>
+        <div>
+          <h3>{role}</h3>
+          <p class="org">{org}</p>
+          <p class="detail">Two lines of detail to come.</p>
+        </div>
+        <span class="ph" role="img" aria-label="Photo"></span>
+      </li>"""
+        )
+    main = f"""
+    <section class="about-hero wrap">
+      <div>
+        <p class="label">About</p>
+        <h1>Nour Amer</h1>
+        <p class="statement">Architect, LEED Green Associate and Master’s candidate. I believe architecture and art are welded together to change how people feel in a place.</p>
+        <p class="lede" style="margin-top:18px">Biography to come.</p>
+        <div class="contact-list" id="contact">
+          <a href="mailto:{EMAIL}">{EMAIL}</a>
+          <a href="tel:{TEL}">{PHONE}</a>
+          <span>LinkedIn</span>
+          <p class="downloads"><a href="/files/nour-amer-resume.pdf">Resume PDF</a><a href="/files/nour-amer-portfolio.pdf">Portfolio PDF</a></p>
+        </div>
+      </div>
+      <div class="ph portrait" role="img" aria-label="Headshot"></div>
+    </section>
+    <section class="block wrap" id="resume">
+      <div class="section-head">
+        <h2>Resume</h2>
+        <a class="more" href="/files/nour-amer-resume.pdf">Download PDF</a>
+      </div>
+      <ol class="timeline">{''.join(items)}</ol>
+    </section>
+    <section class="block wrap" id="skillset">
+      <h2>Skillset</h2>
+      <div class="skill-grid">{skills}</div>
+    </section>
+    <section class="close-band wrap">
+      <h2>Let’s build<br>something.</h2>
+      <p><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{TEL}">{PHONE}</a></p>
+    </section>
+"""
+    write("about/index.html", page(
+        "About — Nour Amer",
+        "Nour Amer is an architect, LEED Green Associate and master’s candidate based in New York.",
+        "page",
+        "about",
+        main,
+    ))
+
+
+if __name__ == "__main__":
+    home()
+    design_index()
+    for i in range(len(PROJECTS)):
+        project_page(i)
+    client_work()
+    schematics()
+    sketches()
+    about()
