@@ -952,18 +952,40 @@ html.is-unlocked .gate { display: none; }
 
 html.is-unlocked .library { display: block; }
 
+/* Blurred sheets behind the password card, shown as supplied. */
 .gate-bg {
   position: absolute;
-  inset: -20px;
-  background:
-    linear-gradient(#2c2c2c, #2c2c2c) 18% 20% / 46% 1px no-repeat,
-    linear-gradient(#2c2c2c, #2c2c2c) 18% 48% / 64% 1px no-repeat,
-    linear-gradient(#2c2c2c, #2c2c2c) 18% 72% / 38% 1px no-repeat,
-    linear-gradient(#2c2c2c, #2c2c2c) 30% 16% / 1px 70% no-repeat,
-    linear-gradient(#2c2c2c, #2c2c2c) 58% 16% / 1px 58% no-repeat,
-    #101010;
-  filter: blur(7px);
-  transform: scale(1.06);
+  inset: 0;
+  background: #fff;
+}
+
+/* Each sheet holds for 3s, then the next fades in on top of it over 2s (15s for
+   all three). The fourth layer repeats the first so the loop restarts unseen. */
+.gate-bg span {
+  position: absolute;
+  inset: 0;
+  background: #fff center / cover no-repeat;
+  opacity: 0;
+}
+
+.gate-bg span:nth-child(1) { opacity: 1; }
+.gate-bg span:nth-child(2) { animation: gate-in-2 15s ease-in-out infinite; }
+.gate-bg span:nth-child(3) { animation: gate-in-3 15s ease-in-out infinite; }
+.gate-bg span:nth-child(4) { animation: gate-in-4 15s ease-in-out infinite; }
+
+@keyframes gate-in-2 {
+  0%, 20% { opacity: 0; }
+  33.333%, 100% { opacity: 1; }
+}
+
+@keyframes gate-in-3 {
+  0%, 53.333% { opacity: 0; }
+  66.667%, 100% { opacity: 1; }
+}
+
+@keyframes gate-in-4 {
+  0%, 86.667% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 .gate-card {

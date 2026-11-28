@@ -569,9 +569,15 @@ def technical_drawings():
             for project in PROJECTS
         )
         groups.append(f'<div class="type-grid" data-view-panel="{key}" hidden>{cards}</div>')
+    # Already-blurred sheets that fade into one another behind the password card.
+    # The first is repeated at the end so the loop can restart without a jump.
+    slides = "".join(
+        f'<span style="background-image: url(/assets/technical-drawings/blurred-{n}.webp)"></span>'
+        for n in (1, 2, 3, 1)
+    )
     main = f"""
     <div class="gate" data-gate>
-      <div class="gate-bg" aria-hidden="true"></div>
+      <div class="gate-bg" aria-hidden="true">{slides}</div>
       <div class="gate-card">
         <p class="label">Reviewers</p>
         <h1>Technical Drawings</h1>
