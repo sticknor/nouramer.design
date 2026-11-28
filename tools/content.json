@@ -147,6 +147,11 @@
             "caption": "Third floor plan"
           }
         ]
+      },
+      "film": {
+        "src": "/assets/video/m33.mp4",
+        "w": 1080,
+        "h": 1080
       }
     },
     "the-shipwreck": {
@@ -412,6 +417,11 @@
             "caption": "First floor plan"
           }
         ]
+      },
+      "film": {
+        "src": "/assets/video/performing-arts-centre.mp4",
+        "w": 1440,
+        "h": 1080
       }
     },
     "the-green-everest": {
@@ -666,6 +676,11 @@
             "caption": "Seventh floor plan"
           }
         ]
+      },
+      "film": {
+        "src": "/assets/video/student-housing.mp4",
+        "w": 1128,
+        "h": 816
       }
     }
   },

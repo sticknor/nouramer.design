@@ -107,6 +107,21 @@ def images(slug):
     return CONTENT["projects"][slug]
 
 
+def film(slug, preload="auto", loop=False):
+    """A silent <video> for a project's film, or nothing if it has none.
+
+    site.js starts it; nothing plays for visitors who ask for reduced motion.
+    """
+    clip = images(slug).get("film")
+    if not clip:
+        return ""
+    loop_attr = " loop" if loop else ""
+    return (
+        f'<video muted playsinline{loop_attr} preload="{preload}" aria-hidden="true" tabindex="-1">'
+        f'<source src="{clip["src"]}" type="video/mp4"></video>'
+    )
+
+
 def sketch(name):
     for item in CONTENT["sketches"]:
         if item["src"].endswith(f"/{name}.webp"):
@@ -242,19 +257,21 @@ def home():
           <span class="feature-meta"><span class="num">{project['num']}</span><span><strong>{project['title']}</strong><em>{project['programme']}, {project['location']}</em></span></span>
         </a>"""
         )
-    # Poster stills for the three splash scenes; film can be added to each <video> later.
+    # Each splash scene is a short film with a still render underneath. The still
+    # shows until the film starts, and stays if the film cannot play.
     scenes = [
         ("m33", "M33, Marsa Alam", "center 55%"),
-        ("the-shipwreck", "The Shipwreck, Al Alamain", "64% 42%"),
         ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%"),
+        ("student-housing", "Student Housing, Cairo", "center"),
     ]
     stills = []
     for n, (slug, label, position) in enumerate(scenes):
         active = " is-active" if n == 0 else ""
-        still = img(images(slug)["hero"], label, eager=n == 0, style=f"object-position: {position}")
+        still = img(images(slug)["hero"], label, eager=n == 0)
+        preload = "auto" if n == 0 else "none"
         stills.append(
-            f'<div class="scene{active}"><div class="scene-still scene-still-{n + 1}"></div>{still}'
-            f'<video muted playsinline loop preload="none"></video></div>'
+            f'<div class="scene{active}" data-caption="Scene {n + 1:02d} — {label}" style="--focus: {position}">'
+            f'{still}{film(slug, preload=preload)}</div>'
         )
     client_door = CONTENT["client"]["residential"][0]
     sketch_door = sketch("colosseum")
@@ -435,7 +452,7 @@ def project_page(index):
 
     main = f"""
     <section class="hero">
-      <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}</div>
+      <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}{film(project["slug"], loop=True)}</div>
       <div class="hero-copy wrap">
         <p class="label">{project['num']} / 05</p>
         <h1>{project['title']}</h1>

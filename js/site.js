@@ -76,6 +76,7 @@
     setFade();
 
     var scenes = Array.prototype.slice.call(splash.querySelectorAll(".scene"));
+    var films = scenes.map(function (scene) { return scene.querySelector("video"); });
     var tabs = Array.prototype.slice.call(splash.querySelectorAll("[data-scene-tab]"));
     var segs = Array.prototype.slice.call(splash.querySelectorAll(".seg"));
     var caption = document.getElementById("scene-caption");
@@ -83,22 +84,44 @@
     var index = 0;
     var timer = null;
     var paused = reduced;
-    var lines = [
-      "Scene 01 — M33, Marsa Alam",
-      "Scene 02 — The Shipwreck, Al Alamain",
-      "Scene 03 — Performing Arts Centre, Port Said"
-    ];
+
+    function stop() {
+      if (timer) window.clearTimeout(timer);
+      timer = null;
+    }
+
+    // A scene normally moves on when its film ends. This covers a scene whose
+    // film is missing or could not start.
+    function wait() {
+      stop();
+      if (paused) return;
+      timer = window.setTimeout(function () {
+        var film = films[index];
+        if (film && !film.paused && !film.ended) return;
+        show(index + 1);
+      }, 7000);
+    }
 
     function show(next) {
       index = (next + scenes.length) % scenes.length;
       scenes.forEach(function (scene, i) {
         var on = i === index;
         scene.classList.toggle("is-active", on);
-        var video = scene.querySelector("video");
-        if (!video) return;
-        if (on && !paused && video.querySelector("source")) video.play().catch(function () {});
-        else video.pause();
+        var film = films[i];
+        if (!film) return;
+        if (!on) {
+          film.pause();
+        } else if (!paused) {
+          if (film.readyState > 0) film.currentTime = 0;
+          film.play().catch(function () {});
+        }
       });
+      // Start loading the following film so it is ready when its turn comes.
+      var upcoming = films[(index + 1) % scenes.length];
+      if (upcoming && !paused && upcoming.readyState === 0 && upcoming.getAttribute("preload") === "none") {
+        upcoming.setAttribute("preload", "auto");
+        upcoming.load();
+      }
       tabs.forEach(function (tab, i) {
         var on = i === index;
         tab.classList.toggle("is-active", on);
@@ -107,24 +130,32 @@
       segs.forEach(function (seg, i) {
         seg.classList.toggle("is-on", i < index);
       });
-      if (caption) caption.textContent = lines[index];
+      if (caption) caption.textContent = scenes[index].getAttribute("data-caption") || "";
+      wait();
     }
 
-    function stop() {
-      if (timer) window.clearInterval(timer);
-      timer = null;
-    }
+    films.forEach(function (film, i) {
+      if (!film) return;
+      film.addEventListener("ended", function () {
+        if (i === index && !paused) show(index + 1);
+      });
+    });
 
-    function start() {
-      stop();
-      if (paused || reduced) return;
-      timer = window.setInterval(function () { show(index + 1); }, 7000);
-    }
+    // Browsers pause silent films in a hidden tab; pick up again on return.
+    document.addEventListener("visibilitychange", function () {
+      if (paused) return;
+      if (document.hidden) {
+        stop();
+        return;
+      }
+      var film = films[index];
+      if (film && !film.ended) film.play().catch(function () {});
+      wait();
+    });
 
     tabs.forEach(function (tab) {
       tab.addEventListener("click", function () {
         show(Number(tab.getAttribute("data-scene-tab")));
-        start();
       });
     });
 
@@ -134,11 +165,14 @@
         paused = !paused;
         pause.classList.toggle("is-paused", paused);
         pause.setAttribute("aria-label", paused ? "Play scenes" : "Pause scenes");
+        var film = films[index];
         if (paused) {
           stop();
-          var video = scenes[index].querySelector("video");
-          if (video) video.pause();
-        } else start();
+          if (film) film.pause();
+        } else {
+          if (film) film.play().catch(function () {});
+          wait();
+        }
       });
     }
 
@@ -151,8 +185,21 @@
     }
 
     show(0);
-    start();
   }
+
+  // Films sit over a still render and are revealed once they are really playing.
+  document.querySelectorAll(".scene video, .hero-still video").forEach(function (film) {
+    film.addEventListener("playing", function () { film.classList.add("is-ready"); });
+  });
+
+  // The film at the top of a project page loops quietly behind the title.
+  document.querySelectorAll(".hero-still video").forEach(function (film) {
+    if (reduced) return;
+    film.play().catch(function () {});
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) film.play().catch(function () {});
+    });
+  });
 
   document.querySelectorAll("[data-filter-group]").forEach(function (group) {
     var buttons = group.querySelectorAll("[data-filter]");
