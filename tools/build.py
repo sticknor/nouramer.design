@@ -259,18 +259,19 @@ def home():
         )
     # Each splash scene is a short film with a still render underneath. The still
     # shows until the film starts, and stays if the film cannot play.
+    # The last value is the playback speed: the films are short, so they run slowed.
     scenes = [
-        ("m33", "M33, Marsa Alam", "center 55%"),
-        ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%"),
-        ("student-housing", "Student Housing, Cairo", "center"),
+        ("m33", "M33, Marsa Alam", "center 55%", 0.5),
+        ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%", 0.7),
+        ("student-housing", "Student Housing, Cairo", "center", 0.5),
     ]
     stills = []
-    for n, (slug, label, position) in enumerate(scenes):
+    for n, (slug, label, position, speed) in enumerate(scenes):
         active = " is-active" if n == 0 else ""
         still = img(images(slug)["hero"], label, eager=n == 0)
         preload = "auto" if n == 0 else "none"
         stills.append(
-            f'<div class="scene{active}" data-caption="Scene {n + 1:02d} — {label}" style="--focus: {position}">'
+            f'<div class="scene{active}" data-caption="Scene {n + 1:02d} — {label}" data-speed="{speed}" style="--focus: {position}">'
             f'{still}{film(slug, preload=preload)}</div>'
         )
     client_door = CONTENT["client"]["residential"][0]
