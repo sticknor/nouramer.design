@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = json.loads((ROOT / "tools" / "content.json").read_text())
 EMAIL = "nouryassersamer@gmail.com"
 PHONE = "+1 (412) 868-8553"
+LINKEDIN = "https://www.linkedin.com/in/nouramerr/"
 TEL = "+14128688553"
 MAILTO = f"mailto:{EMAIL}?subject=Technical%20drawings%20access"
 LOCK = (
@@ -198,7 +199,7 @@ def page(title, description, body_class, current, main):
       <p>
         <a href="mailto:{EMAIL}">{EMAIL}</a>
         <a href="tel:{TEL}">{PHONE}</a>
-        <span>LinkedIn</span>
+        <a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
       </p>
       <a href="/files/nour-amer-resume.pdf">Resume PDF</a>
     </div>
@@ -775,7 +776,7 @@ def contact():
       <dl class="contact-rows">
         <div><dt class="label">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
         <div><dt class="label">Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
-        <div><dt class="label">LinkedIn</dt><dd class="pending">Link to come</dd></div>
+        <div><dt class="label">LinkedIn</dt><dd><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/nouramerr</a></dd></div>
         <div><dt class="label">Based in</dt><dd>New York City</dd></div>
       </dl>
     </section>

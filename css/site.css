@@ -1191,7 +1191,6 @@ html.is-unlocked .library { display: block; }
 
 .contact-rows a:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 
-.contact-rows .pending { color: var(--muted); }
 
 .timeline { list-style: none; margin: 0; padding: 0; }
 
