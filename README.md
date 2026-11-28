@@ -2,7 +2,7 @@
 
 Portfolio site for Nour Amer, hosted on GitHub Pages.
 
-Pages: home, design projects, client work, schematic drawings, sketches, about, and contact. The splash film, project text, About page images, and PDFs are placeholders until the files are added.
+Pages: home, design projects, client work, technical drawings, sketches, about, and contact. The splash film, project text, About page images, and PDFs are placeholders until the files are added.
 
 ## Editing
 

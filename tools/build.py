@@ -11,7 +11,7 @@ CONTENT = json.loads((ROOT / "tools" / "content.json").read_text())
 EMAIL = "nouryassersamer@gmail.com"
 PHONE = "+1 (412) 868-8553"
 TEL = "+14128688553"
-MAILTO = f"mailto:{EMAIL}?subject=Schematic%20drawings%20access"
+MAILTO = f"mailto:{EMAIL}?subject=Technical%20drawings%20access"
 LOCK = (
     '<svg class="lock" viewBox="0 0 12 14" aria-hidden="true">'
     '<rect x="1.5" y="6" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/>'
@@ -125,7 +125,7 @@ def page(title, description, body_class, current, main):
     nav = [
         ("design", "/design/", "Design"),
         ("client", "/client-work/", "Client Work"),
-        ("schematic", "/schematic-drawings/", f"Schematic Drawings{LOCK}"),
+        ("technical", "/technical-drawings/", f"Technical Drawings{LOCK}"),
         ("sketches", "/sketches/", "Sketches"),
         ("about", "/about/", "About"),
         ("contact", "/contact/", "Contact"),
@@ -133,7 +133,7 @@ def page(title, description, body_class, current, main):
     links = []
     for key, href, label in nav:
         current_attr = ' aria-current="page"' if key == current else ""
-        klass = ' class="nav-gated"' if key == "schematic" else ""
+        klass = ' class="nav-gated"' if key == "technical" else ""
         links.append(f'<a href="{href}" data-nav="{key}"{klass}{current_attr}>{label}</a>')
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -170,7 +170,7 @@ def page(title, description, body_class, current, main):
           <a href="/client-work/#healthcare" data-preview="Healthcare interiors" data-preview-img="{preview['healthcare']}">Healthcare</a>
         </div>
       </div>
-      <a class="menu-link is-gated" href="/schematic-drawings/" data-preview="Schematic Drawings — available to reviewers" data-preview-img="">Schematic Drawings {LOCK}</a>
+      <a class="menu-link is-gated" href="/technical-drawings/" data-preview="Technical Drawings — available to reviewers" data-preview-img="">Technical Drawings {LOCK}</a>
       <a class="menu-link" href="/sketches/" data-preview="Sketches — personal studies" data-preview-img="{preview['sketches']}">Sketches</a>
       <a class="menu-link" href="/about/" data-preview="About — practice and resume" data-preview-img="">About</a>
       <a class="menu-link" href="/contact/" data-preview="Contact — email, phone, LinkedIn" data-preview-img="">Contact</a>
@@ -201,7 +201,7 @@ def page(title, description, body_class, current, main):
         <p class="label footer-label">Index</p>
         <a href="/design/">Design</a>
         <a href="/client-work/">Client Work</a>
-        <a href="/schematic-drawings/">Schematic Drawings</a>
+        <a href="/technical-drawings/">Technical Drawings</a>
         <a href="/sketches/">Sketches</a>
       </div>
       <div>
@@ -278,7 +278,9 @@ def home():
           <button class="pause" type="button" aria-label="Pause scenes"><span class="icon-pause"></span><span class="icon-play"></span></button>
         </div>
       </div>
+      <div class="splash-fade" aria-hidden="true"></div>
     </section>
+    <div class="home-body">
     <section class="practice wrap" id="practice">
       <p class="label">Practice</p>
       <p class="statement">Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.</p>
@@ -307,14 +309,15 @@ def home():
     </section>
     <section class="section wrap">
       <div class="teaser-card">
-        <p class="label">Schematic Drawings {LOCK}</p>
+        <p class="label">Technical Drawings {LOCK}</p>
         <p>Construction-level plans, sections and details are available to reviewers on request.</p>
         <div class="teaser-actions">
           <a class="btn btn-ghost" href="{MAILTO}">Request access</a>
-          <a href="/schematic-drawings/">Enter password</a>
+          <a href="/technical-drawings/">Enter password</a>
         </div>
       </div>
     </section>
+    </div>
 """
     write("index.html", page(
         "Nour Amer",
@@ -540,7 +543,7 @@ def client_work():
     ))
 
 
-def schematics():
+def technical_drawings():
     sets = []
     for project in PROJECTS:
         thumbs = "".join(
@@ -554,7 +557,7 @@ def schematics():
           <h3>{project['title']}</h3>
           <p>{project['programme']}</p>
           <p class="meta">{project['sheets']}</p>
-          <a href="/files/schematics/{project['slug']}.pdf">Download set PDF</a>
+          <a href="/files/technical-drawings/{project['slug']}.pdf">Download set PDF</a>
         </div>
         <div class="sheets">{thumbs}</div>
       </article>"""
@@ -571,7 +574,7 @@ def schematics():
       <div class="gate-bg" aria-hidden="true"></div>
       <div class="gate-card">
         <p class="label">Reviewers</p>
-        <h1>Schematic Drawings</h1>
+        <h1>Technical Drawings</h1>
         <p class="note">Detailed plans, sections and construction drawings are shared with firms and reviewers. Enter the password from your invitation.</p>
         <form>
           <label class="label" for="gate-password">Password</label>
@@ -584,8 +587,8 @@ def schematics():
     </div>
     <div class="library" id="library">
       <section class="page-intro wrap">
-        <p class="label">Index / Schematic drawings</p>
-        <h1 class="page-title">Schematic Drawings</h1>
+        <p class="label">Index / Technical drawings</p>
+        <h1 class="page-title">Technical Drawings</h1>
         <p class="lede">Construction sets for the academic projects. Download a full PDF, or browse sheets by project and by drawing type.</p>
       </section>
       <div class="wrap" data-view-group>
@@ -603,11 +606,11 @@ def schematics():
       </div>
     </div>
 """
-    write("schematic-drawings/index.html", page(
-        "Schematic Drawings — Nour Amer",
-        "Password-protected schematic drawings by Nour Amer.",
+    write("technical-drawings/index.html", page(
+        "Technical Drawings — Nour Amer",
+        "Technical drawings by Nour Amer, available to reviewers on request.",
         "page",
-        "schematic",
+        "technical",
         main,
     ))
 
@@ -765,7 +768,7 @@ if __name__ == "__main__":
     for i in range(len(PROJECTS)):
         project_page(i)
     client_work()
-    schematics()
+    technical_drawings()
     sketches()
     about()
     contact()

@@ -65,6 +65,16 @@
 
   var splash = document.querySelector(".splash");
   if (splash) {
+    // The splash is pinned; fade it out as the page content scrolls up over it.
+    var fade = splash.querySelector(".splash-fade");
+    var setFade = function () {
+      var amount = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.8)));
+      if (fade) fade.style.setProperty("--fade", amount.toFixed(3));
+    };
+    window.addEventListener("scroll", setFade, { passive: true });
+    window.addEventListener("resize", setFade);
+    setFade();
+
     var scenes = Array.prototype.slice.call(splash.querySelectorAll(".scene"));
     var tabs = Array.prototype.slice.call(splash.querySelectorAll("[data-scene-tab]"));
     var segs = Array.prototype.slice.call(splash.querySelectorAll(".seg"));
