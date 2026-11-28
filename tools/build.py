@@ -425,7 +425,7 @@ def project_page(index):
         return f'<div class="draw-panel{layout}{active}" data-panel="{name}">{buttons}</div>'
 
     closing = f"""
-    <div class="closing wrap">
+    <div class="closing">
       {img(pics["closing"], f"{title} render")}
     </div>""" if pics["closing"] else ""
 
