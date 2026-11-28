@@ -261,9 +261,9 @@ def home():
     # shows until the film starts, and stays if the film cannot play.
     scenes = [
         ("m33", "M33, Marsa Alam", "center 55%"),
-        ("the-shipwreck", "The Shipwreck, Al Alamain", "center 60%"),
-        ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%"),
         ("student-housing", "Student Housing, Cairo", "center"),
+        ("performing-arts-centre", "Performing Arts Centre, Port Said", "center 62%"),
+        ("the-shipwreck", "The Shipwreck, Al Alamain", "center 60%"),
     ]
     stills = []
     for n, (slug, label, position) in enumerate(scenes):
