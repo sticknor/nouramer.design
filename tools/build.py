@@ -333,7 +333,6 @@ def home():
         <p class="label">Technical Drawings {LOCK}</p>
         <p>Construction-level plans, sections and details are available to reviewers on request.</p>
         <div class="teaser-actions">
-          <a class="btn btn-ghost" href="{MAILTO}">Request access</a>
           <a href="/technical-drawings/">Enter password</a>
         </div>
       </div>
