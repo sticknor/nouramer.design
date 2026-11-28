@@ -86,8 +86,8 @@
     var paused = reduced;
     // Scenes crossfade under a brief dark wash. FADE and HALF match the transition
     // lengths in site.css.
-    var FADE = 800;
-    var HALF = 400;
+    var FADE = 1000;
+    var HALF = 500;
     var changing = false;
     var target = 0;
 
