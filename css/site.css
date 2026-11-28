@@ -542,8 +542,11 @@ body.home .site-footer {
 
 .door p { color: var(--muted); font-size: 13px; }
 
+/* One of the supplied blurred sheets sits behind the card, under a dark overlay. */
 .teaser-card {
-  background: var(--panel);
+  position: relative;
+  isolation: isolate;
+  background: var(--panel) url(/assets/technical-drawings/blurred-2.webp) center / cover no-repeat;
   padding: 48px;
   display: grid;
   justify-items: start;
@@ -551,7 +554,22 @@ body.home .site-footer {
   max-width: 720px;
 }
 
-.teaser-card p:not(.label) { max-width: 36em; color: #d8d8d8; }
+.teaser-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(11, 11, 11, 0.86) 0%, rgba(11, 11, 11, 0.86) 45%, rgba(11, 11, 11, 0.7) 100%);
+}
+
+.teaser-card .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #d9d9d9;
+}
+
+.teaser-card p:not(.label) { max-width: 24em; color: #f2f2f2; text-wrap: balance; }
 
 .teaser-actions { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
 
@@ -1413,6 +1431,7 @@ html.is-unlocked .library { display: block; }
   .rail-item { flex-basis: 78%; }
 
   .teaser-card { padding: 28px 20px; }
+  .teaser-card::before { background: rgba(11, 11, 11, 0.86); }
 
   .close-band,
   .pager a,
