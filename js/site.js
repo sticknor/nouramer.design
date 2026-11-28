@@ -1,0 +1,283 @@
+(function () {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var header = document.querySelector(".site-header");
+  var toggle = document.querySelector(".menu-toggle");
+  var menu = document.getElementById("site-menu");
+
+  if (header && document.body.classList.contains("home")) {
+    var onScroll = function () {
+      header.classList.toggle("is-solid", window.scrollY > window.innerHeight * 0.72);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  function closeMenu() {
+    if (!menu || !toggle) return;
+    menu.classList.remove("is-open");
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.textContent = "Menu";
+    document.body.classList.remove("menu-open");
+  }
+
+  function openMenu() {
+    menu.hidden = false;
+    menu.classList.add("is-open");
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.textContent = "Close";
+    document.body.classList.add("menu-open");
+    var first = menu.querySelector("a, button");
+    if (first) first.focus();
+  }
+
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      if (menu.classList.contains("is-open")) closeMenu();
+      else openMenu();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu();
+    });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", closeMenu);
+      link.addEventListener("mouseenter", function () {
+        var caption = document.querySelector("[data-preview-caption]");
+        if (caption && link.dataset.preview) caption.textContent = link.dataset.preview;
+      });
+    });
+    var expander = menu.querySelector(".menu-expand");
+    var sub = document.getElementById("menu-client-sub");
+    if (expander && sub) {
+      expander.addEventListener("click", function () {
+        var open = expander.getAttribute("aria-expanded") === "true";
+        expander.setAttribute("aria-expanded", open ? "false" : "true");
+        sub.classList.toggle("is-open", !open);
+      });
+    }
+  }
+
+  var splash = document.querySelector(".splash");
+  if (splash) {
+    var scenes = Array.prototype.slice.call(splash.querySelectorAll(".scene"));
+    var tabs = Array.prototype.slice.call(splash.querySelectorAll("[data-scene-tab]"));
+    var segs = Array.prototype.slice.call(splash.querySelectorAll(".seg"));
+    var caption = document.getElementById("scene-caption");
+    var pause = splash.querySelector(".pause");
+    var index = 0;
+    var timer = null;
+    var paused = reduced;
+    var lines = [
+      "Scene 01 — M33, Marsa Alam",
+      "Scene 02 — The Shipwreck, Al Alamain",
+      "Scene 03 — Performing Arts Centre, Port Said"
+    ];
+
+    function show(next) {
+      index = (next + scenes.length) % scenes.length;
+      scenes.forEach(function (scene, i) {
+        var on = i === index;
+        scene.classList.toggle("is-active", on);
+        var video = scene.querySelector("video");
+        if (!video) return;
+        if (on && !paused && video.querySelector("source")) video.play().catch(function () {});
+        else video.pause();
+      });
+      tabs.forEach(function (tab, i) {
+        var on = i === index;
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+      });
+      segs.forEach(function (seg, i) {
+        seg.classList.toggle("is-on", i < index);
+      });
+      if (caption) caption.textContent = lines[index];
+    }
+
+    function stop() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    }
+
+    function start() {
+      stop();
+      if (paused || reduced) return;
+      timer = window.setInterval(function () { show(index + 1); }, 7000);
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        show(Number(tab.getAttribute("data-scene-tab")));
+        start();
+      });
+    });
+
+    if (pause) {
+      if (reduced) pause.classList.add("is-paused");
+      pause.addEventListener("click", function () {
+        paused = !paused;
+        pause.classList.toggle("is-paused", paused);
+        pause.setAttribute("aria-label", paused ? "Play scenes" : "Pause scenes");
+        if (paused) {
+          stop();
+          var video = scenes[index].querySelector("video");
+          if (video) video.pause();
+        } else start();
+      });
+    }
+
+    var cue = splash.querySelector(".scroll-cue");
+    if (cue) {
+      cue.addEventListener("click", function () {
+        var target = document.getElementById("practice");
+        if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+      });
+    }
+
+    show(0);
+    start();
+  }
+
+  document.querySelectorAll("[data-filter-group]").forEach(function (group) {
+    var buttons = group.querySelectorAll("[data-filter]");
+    var rows = group.querySelectorAll("[data-type]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var value = button.getAttribute("data-filter");
+        buttons.forEach(function (item) {
+          var on = item === button;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        rows.forEach(function (row) {
+          var show = value === "all" || row.getAttribute("data-type") === value;
+          row.hidden = !show;
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-rail]").forEach(function (rail) {
+    var scroller = rail.querySelector(".rail");
+    var items = scroller.querySelectorAll(".rail-item");
+    var prev = rail.querySelector("[data-dir='-1']");
+    var next = rail.querySelector("[data-dir='1']");
+    var counter = rail.querySelector(".counter");
+    var bar = rail.querySelector(".rail-progress span");
+    if (!items.length) return;
+
+    function visibleCount() {
+      var width = items[0].getBoundingClientRect().width;
+      var gap = 24;
+      return Math.max(1, Math.round((scroller.clientWidth + gap) / (width + gap)));
+    }
+
+    function update() {
+      var width = items[0].getBoundingClientRect().width + 24;
+      var first = Math.round(scroller.scrollLeft / width);
+      var count = visibleCount();
+      var start = Math.min(first + 1, items.length);
+      var end = Math.min(first + count, items.length);
+      if (counter) {
+        counter.textContent = String(start).padStart(2, "0") + "–" + String(end).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+      }
+      if (prev) prev.disabled = scroller.scrollLeft <= 2;
+      if (next) next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+      if (bar) {
+        var max = scroller.scrollWidth - scroller.clientWidth;
+        var ratio = max <= 0 ? 1 : (scroller.scrollLeft / max);
+        var span = items.length === 0 ? 1 : count / items.length;
+        bar.style.width = Math.min(100, (span + (1 - span) * ratio) * 100) + "%";
+      }
+    }
+
+    function step(direction) {
+      var width = items[0].getBoundingClientRect().width + 24;
+      scroller.scrollBy({ left: direction * width, behavior: reduced ? "auto" : "smooth" });
+    }
+
+    if (prev) prev.addEventListener("click", function () { step(-1); });
+    if (next) next.addEventListener("click", function () { step(1); });
+    scroller.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+
+  document.querySelectorAll("[data-tabs]").forEach(function (viewer) {
+    var tabs = viewer.querySelectorAll("[data-tab]");
+    var panels = viewer.querySelectorAll("[data-panel]");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var name = tab.getAttribute("data-tab");
+        tabs.forEach(function (item) {
+          var on = item === tab;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.getAttribute("data-panel") === name);
+        });
+      });
+    });
+    viewer.querySelectorAll(".drawing").forEach(function (drawing) {
+      drawing.addEventListener("click", function () {
+        var panel = drawing.parentElement;
+        var zoomed = drawing.classList.contains("is-zoomed");
+        panel.querySelectorAll(".drawing").forEach(function (item) {
+          item.classList.remove("is-zoomed");
+        });
+        drawing.classList.toggle("is-zoomed", !zoomed);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-view-group]").forEach(function (group) {
+    var buttons = group.querySelectorAll("[data-view]");
+    var panels = group.querySelectorAll("[data-view-panel]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var name = button.getAttribute("data-view");
+        buttons.forEach(function (item) {
+          var on = item === button;
+          item.classList.toggle("is-active", on);
+          item.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-view-panel") !== name;
+        });
+      });
+    });
+  });
+
+  var gate = document.querySelector("[data-gate]");
+  if (gate) {
+    var form = gate.querySelector("form");
+    var error = gate.querySelector(".gate-error");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var value = form.password.value.trim();
+      if (value === "review") {
+        try { sessionStorage.setItem("nouramer-gate", "open"); } catch (e) {}
+        document.documentElement.classList.add("is-unlocked");
+        error.textContent = "";
+        var library = document.getElementById("library");
+        if (library) library.scrollIntoView();
+      } else {
+        error.textContent = "That password isn’t recognized.";
+      }
+    });
+    var lockButton = document.querySelector("[data-lock]");
+    if (lockButton) {
+      lockButton.addEventListener("click", function () {
+        try { sessionStorage.removeItem("nouramer-gate"); } catch (e) {}
+        document.documentElement.classList.remove("is-unlocked");
+        window.scrollTo(0, 0);
+      });
+    }
+  }
+
+  if (window.location.hash) {
+    var hashed = document.querySelector(window.location.hash);
+    if (hashed) hashed.scrollIntoView();
+  }
+})();

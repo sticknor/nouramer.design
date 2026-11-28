@@ -1,5 +1,5 @@
 # nouramer.design
 
-Coming soon page for Nour Amer, hosted on GitHub Pages.
+Portfolio site for Nour Amer, hosted on GitHub Pages.
 
-The live site is [nouramer.design](https://nouramer.design) once DNS points at GitHub Pages.
+Pages: home, design projects, client work, schematic drawings, sketches, and about. Images, film, and PDFs are placeholders until the files are added.

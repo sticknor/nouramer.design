@@ -1,49 +1,149 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Nour Amer — Coming Soon</title>
-    <meta
-      name="description"
-      content="Nour Amer is a design studio. The new site is on its way."
-    />
-    <meta property="og:title" content="Nour Amer — Coming Soon" />
-    <meta
-      property="og:description"
-      content="Nour Amer is a design studio. The new site is on its way."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://nouramer.design" />
-    <meta name="theme-color" content="#161310" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,560;1,9..144,300&family=Outfit:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="glow" aria-hidden="true"></div>
-    <main class="frame">
-      <header class="top">
-        <span class="mark" aria-hidden="true"></span>
-        <p class="label">Architectural design</p>
-      </header>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nour Amer</title>
+  <meta name="description" content="Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script>try{if(sessionStorage.getItem("nouramer-gate")==="open")document.documentElement.classList.add("is-unlocked");}catch(e){}</script>
+</head>
+<body class="home">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="wordmark" href="/">Nour Amer</a>
+      <nav class="primary-nav" aria-label="Primary"><a href="/design/" data-nav="design">Design</a><a href="/client-work/" data-nav="client">Client Work</a><a href="/schematic-drawings/" data-nav="schematic" class="nav-gated">Schematic Drawings<svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a><a href="/sketches/" data-nav="sketches">Sketches</a><a href="/about/" data-nav="about">About</a><a href="/about/#contact" data-nav="contact">Contact</a></nav>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+    </div>
+  </header>
+  <div id="site-menu" class="menu" hidden>
+    <nav class="menu-list" aria-label="Sections">
+      <a class="menu-link" href="/design/" data-preview="Design — five projects">Design <span class="menu-count">05</span></a>
+      <div class="menu-client">
+        <a class="menu-link" href="/client-work/" data-preview="Client Work — residential and healthcare">Client Work</a>
+        <button class="menu-expand" type="button" aria-expanded="false" aria-controls="menu-client-sub">Client Work</button>
+        <div id="menu-client-sub" class="menu-sub">
+          <a href="/client-work/#residential" data-preview="Residential interiors">Residential</a>
+          <a href="/client-work/#healthcare" data-preview="Healthcare interiors">Healthcare</a>
+        </div>
+      </div>
+      <a class="menu-link is-gated" href="/schematic-drawings/" data-preview="Schematic Drawings — available to reviewers">Schematic Drawings <svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a class="menu-link" href="/sketches/" data-preview="Sketches — personal studies">Sketches</a>
+      <a class="menu-link" href="/about/" data-preview="About — practice, resume, contact">About</a>
+    </nav>
+    <figure class="menu-preview">
+      <div class="preview-frame"></div>
+      <figcaption data-preview-caption>Design — five projects</figcaption>
+    </figure>
+    <div class="menu-contact">
+      <p>
+        <a href="mailto:nouryassersamer@gmail.com">nouryassersamer@gmail.com</a>
+        <a href="tel:+14128688553">+1 (412) 868-8553</a>
+        <span>LinkedIn</span>
+      </p>
+      <a href="/files/nour-amer-resume.pdf">Resume PDF</a>
+    </div>
+  </div>
+  <main id="content">
 
-      <section class="hero">
-        <p class="kicker">Coming soon</p>
-        <h1>
-          <span>Nour</span>
-          <span>Amer</span>
-        </h1>
-      </section>
+    <section class="splash" aria-label="Selected scenes">
+      <div class="scenes">
+        <div class="scene is-active"><div class="scene-still scene-still-1"></div><video muted playsinline loop preload="none"></video></div>
+        <div class="scene"><div class="scene-still scene-still-2"></div><video muted playsinline loop preload="none"></video></div>
+        <div class="scene"><div class="scene-still scene-still-3"></div><video muted playsinline loop preload="none"></video></div>
+      </div>
+      <div class="splash-ui wrap">
+        <div class="splash-copy">
+          <p class="label" id="scene-caption">Scene 01 — M33, Marsa Alam</p>
+          <h1>New main headline — copy to come</h1>
+          <button class="scroll-cue" type="button">Scroll</button>
+        </div>
+        <div class="scene-controls">
+          <button type="button" data-scene-tab="0" class="is-active" aria-selected="true">01</button>
+          <span class="seg"></span>
+          <button type="button" data-scene-tab="1" aria-selected="false">02</button>
+          <span class="seg"></span>
+          <button type="button" data-scene-tab="2" aria-selected="false">03</button>
+          <button class="pause" type="button" aria-label="Pause scenes"><span class="icon-pause"></span><span class="icon-play"></span></button>
+        </div>
+      </div>
+    </section>
+    <section class="practice wrap" id="practice">
+      <p class="label">Practice</p>
+      <p class="statement">Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.</p>
+      <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/about/#contact">Contact</a></p>
+    </section>
+    <section class="section wrap">
+      <div class="section-head">
+        <h2>Selected Design</h2>
+        <a class="more" href="/design/">View all 05</a>
+      </div>
+      <div class="features">
+        <a class="feature" href="/design/m33/">
+          <span class="media"><span class="ph"></span><span class="ph ph-alt" aria-hidden="true"></span></span>
+          <span class="feature-meta"><span class="num">01</span><span><strong>M33</strong><em>Marine Research Facility, Marsa Alam, Egypt</em></span></span>
+        </a><a class="feature" href="/design/the-shipwreck/">
+          <span class="media"><span class="ph"></span><span class="ph ph-alt" aria-hidden="true"></span></span>
+          <span class="feature-meta"><span class="num">02</span><span><strong>The Shipwreck</strong><em>Cinema Complex, Al Alamain, Egypt</em></span></span>
+        </a><a class="feature" href="/design/performing-arts-centre/">
+          <span class="media"><span class="ph"></span><span class="ph ph-alt" aria-hidden="true"></span></span>
+          <span class="feature-meta"><span class="num">03</span><span><strong>Performing Arts Centre</strong><em>Cultural Centre, Port Said, Egypt</em></span></span>
+        </a>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="doors">
+        <a class="door" href="/client-work/">
+          <span class="ph" aria-hidden="true"></span>
+          <span class="door-copy"><h2>Client Work</h2><p>Residential / Healthcare</p></span>
+        </a>
+        <a class="door" href="/sketches/">
+          <span class="ph" aria-hidden="true"></span>
+          <span class="door-copy"><h2>Sketches</h2><p>Studies and observations</p></span>
+        </a>
+      </div>
+    </section>
+    <section class="section wrap">
+      <div class="teaser-card">
+        <p class="label">Schematic Drawings <svg class="lock" viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></p>
+        <p>Construction-level plans, sections and details are available to reviewers on request.</p>
+        <div class="teaser-actions">
+          <a class="btn btn-ghost" href="mailto:nouryassersamer@gmail.com?subject=Schematic%20drawings%20access">Request access</a>
+          <a href="/schematic-drawings/">Enter password</a>
+        </div>
+      </div>
+    </section>
 
-      <footer class="bottom">
-        <p>nouramer.design</p>
-      </footer>
-    </main>
-  </body>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="wordmark">Nour Amer</p>
+        <p>Architect</p>
+        <p><a href="mailto:nouryassersamer@gmail.com">nouryassersamer@gmail.com</a></p>
+        <p>Based in NYC</p>
+      </div>
+      <div>
+        <p class="label footer-label">Index</p>
+        <a href="/design/">Design</a>
+        <a href="/client-work/">Client Work</a>
+        <a href="/schematic-drawings/">Schematic Drawings</a>
+        <a href="/sketches/">Sketches</a>
+      </div>
+      <div>
+        <p class="label footer-label">About</p>
+        <a href="/about/">About</a>
+        <a href="/about/#contact">Contact</a>
+        <a href="mailto:nouryassersamer@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/site.js"></script>
+</body>
 </html>
