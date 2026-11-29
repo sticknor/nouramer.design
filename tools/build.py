@@ -134,10 +134,19 @@ PROJECTS = [
         "location": "Cairo, Egypt",
         "type": "Residential",
         "key": "residential",
-        "year": "—",
+        "year": "2022",
         "kind": "Academic",
-        "software": "—",
-        "lead": "Concept line to come.",
+        "software": "SketchUp, Lumion, V-Ray, AutoCAD",
+        "lead": "Cultural impact on modernism.",
+        "description": [
+            "The concept explores a dialogue between heritage and futurism, blending with the historical "
+            "context while introducing a contemporary architectural identity. A modern interpretation of the "
+            "traditional Mashrabiya graces the main façades, creating a subtle connection to the site’s "
+            "cultural heritage.",
+            "This dialogue is contrasted through the interplay of linear and fragmented forms, complemented "
+            "by a bold contemporary palette. Together, these elements create a dynamic tension between past "
+            "and future, reflecting a forward-thinking approach to architectural design.",
+        ],
         "sheets": "Plans · Sections · Details",
     },
 ]
