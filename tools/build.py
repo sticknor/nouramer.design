@@ -242,6 +242,27 @@ def page(title, description, body_class, current, main):
 """
 
 
+FLOORS = ["ground", "typical", "first", "second", "third", "fourth", "fifth",
+          "sixth", "seventh", "eighth", "ninth", "tenth"]
+
+
+def plan_order(item):
+    """Where a plan sits in a project's Plans tab, judged by its caption: the master
+    plan first, then floor plans from the ground up, then parking, then site layout.
+    Floor plans without a numbered floor (such as tower floors) follow the numbered ones."""
+    caption = item["caption"].lower()
+    if "master" in caption:
+        return (0, 0)
+    if "parking" in caption:
+        return (2, 0)
+    if "site" in caption:
+        return (3, 0)
+    for level, word in enumerate(FLOORS):
+        if caption.startswith(word):
+            return (1, level)
+    return (1, len(FLOORS))
+
+
 def rail_arrows(what):
     """The pair of small arrows at the top right of every sideways-scrolling row."""
     return (
@@ -472,16 +493,17 @@ def project_page(index):
 
     def panel(name):
         items = pics["drawings"][name]
+        if name == "plans":
+            items = sorted(items, key=plan_order)
         shapes = sorted(item["w"] / item["h"] for item in items)
         typical = shapes[len(shapes) // 2]
         # Long elevations run full width; tall sheets sit four across; the rest two across.
         layout = " is-wide" if typical > 2.2 else " is-tall" if typical < 0.85 else ""
-        hint = "" if layout == " is-wide" else " — click to zoom"
         buttons = "".join(
             """<button class="drawing" type="button">
             <span class="plate">{}</span>
-            <span class="caption">{}{}</span>
-          </button>""".format(img(item, title + ": " + item["caption"]), item["caption"], hint)
+            <span class="caption">{}</span>
+          </button>""".format(img(item, title + ": " + item["caption"]), item["caption"])
             for item in items
         )
         active = " is-active" if name == "elevations" else ""
