@@ -238,6 +238,77 @@
     film.addEventListener("playing", function () { film.classList.add("is-ready"); });
   });
 
+  // Home tiles: while the pointer rests on one, its other images slide into the frame.
+  document.querySelectorAll("[data-cycle]").forEach(function (door) {
+    var track = door.querySelector(".door-track");
+    if (!track || reduced) return;
+    var shots = Array.prototype.slice.call(track.querySelectorAll("img"));
+    if (shots.length < 2) return;
+    // A copy of the first image at the end lets the row loop round without rewinding.
+    var copy = shots[0].cloneNode(false);
+    copy.alt = "";
+    track.appendChild(copy);
+    shots.push(copy);
+
+    var STEP = 1800;
+    var at = 0;
+    var timer = null;
+
+    function load() {
+      shots.forEach(function (shot) { shot.loading = "eager"; });
+    }
+
+    function place(instant) {
+      track.classList.toggle("is-instant", instant);
+      track.style.setProperty("--at", at);
+    }
+
+    // Moves on one image. Returns false if the next one has not loaded yet.
+    function advance() {
+      if (at === shots.length - 1) {
+        // Resting on the copy of the first image: swap to the real one, unseen.
+        at = 0;
+        place(true);
+        void track.offsetWidth;
+      }
+      var next = shots[at + 1];
+      if (!next.complete || !next.naturalWidth) return false;
+      at += 1;
+      place(false);
+      return true;
+    }
+
+    function tick() {
+      timer = window.setTimeout(tick, advance() ? STEP : 250);
+    }
+
+    function start() {
+      if (timer) return;
+      load();
+      tick();
+    }
+
+    function end() {
+      if (timer) window.clearTimeout(timer);
+      timer = null;
+    }
+
+    door.addEventListener("mouseenter", start);
+    door.addEventListener("mouseleave", end);
+    door.addEventListener("focusin", start);
+    door.addEventListener("focusout", end);
+
+    // Fetch the other images shortly before the tile scrolls into view.
+    if ("IntersectionObserver" in window) {
+      var near = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+        load();
+        near.disconnect();
+      }, { rootMargin: "400px" });
+      near.observe(door);
+    }
+  });
+
   document.querySelectorAll("[data-filter-group]").forEach(function (group) {
     var buttons = group.querySelectorAll("[data-filter]");
     var rows = group.querySelectorAll("[data-type]");

@@ -293,8 +293,21 @@ def home():
         )
         for n, (_slug, label, _position) in enumerate(scenes)
     )
-    client_door = CONTENT["client"]["residential"][0]
-    sketch_door = sketch("colosseum")
+    # Each tile shows its first image; site.js slides the others into the frame
+    # while the pointer rests on the tile.
+    residential = CONTENT["client"]["residential"]
+    healthcare = CONTENT["client"]["healthcare"]
+    client_shots = [residential[0], healthcare[0], residential[4], healthcare[5]]
+    sketch_shots = [
+        sketch(name)
+        for name in ("colosseum", "sultan-hassan-mosque", "sagrada-familia-trevi", "qalawun-complex")
+    ]
+
+    def door_track(shots, alt):
+        return '<div class="door-track">{}{}</div>'.format(
+            img(shots[0], alt), "".join(img(shot, "") for shot in shots[1:])
+        )
+
     main = f"""
     <section class="splash" aria-label="Selected scenes">
       <div class="scenes">
@@ -336,12 +349,12 @@ def home():
     </section>
     <section class="section wrap">
       <div class="doors">
-        <a class="door" href="/client-work/">
-          <div class="door-media">{img(client_door, "Residential interior")}</div>
+        <a class="door" href="/client-work/" data-cycle>
+          <div class="door-media">{door_track(client_shots, "Residential interior")}</div>
           <div class="door-copy"><h2>Client Work</h2><p>Residential / Healthcare</p></div>
         </a>
-        <a class="door" href="/sketches/">
-          <div class="door-media">{img(sketch_door, "Sketch of the Colosseum")}</div>
+        <a class="door" href="/sketches/" data-cycle>
+          <div class="door-media">{door_track(sketch_shots, "Sketch of the Colosseum")}</div>
           <div class="door-copy"><h2>Sketches</h2><p>Studies and observations</p></div>
         </a>
       </div>
