@@ -777,12 +777,10 @@ def sketches():
         for item in CONTENT["sketches"]
     )
     main = f"""
-    <section class="sketch-intro wrap">
-      <div>
-        <p class="label">Index / Sketches</p>
-        <h1 class="page-title">Sketches</h1>
-      </div>
-      <p class="quote">“Perspective is more than how we see a space — it is how we perceive, interpret, experience, and ultimately shape it through design.”</p>
+    <section class="page-intro sketch-intro wrap">
+      <p class="label">Index / Sketches</p>
+      <h1 class="page-title">Sketches</h1>
+      <p class="lede">“Perspective is more than how we see a space — it is how we perceive, interpret, experience, and ultimately shape it through design.”</p>
     </section>
     <section class="wrap">
       <div class="masonry">{cards}</div>

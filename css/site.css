@@ -1127,21 +1127,7 @@ html.is-unlocked .library { display: block; }
 
 .type-grid .ph { aspect-ratio: 4 / 3; }
 
-.sketch-intro {
-  display: grid;
-  grid-template-columns: 280px 1fr;
-  gap: 48px;
-  align-items: end;
-  padding-bottom: 48px;
-}
-
-.quote {
-  max-width: 18em;
-  font-size: clamp(22px, 2vw, 28px);
-  font-weight: 300;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-}
+.sketch-intro { padding-bottom: 48px; }
 
 .masonry { columns: 3; column-gap: var(--gap); }
 
@@ -1322,7 +1308,6 @@ html.is-unlocked .library { display: block; }
   .cols,
   .project-body,
   .about-hero,
-  .sketch-intro,
   .skill-grid,
   .footer-grid,
   .set,
@@ -1346,7 +1331,6 @@ html.is-unlocked .library { display: block; }
 
   .project-body,
   .about-hero,
-  .sketch-intro,
   .set,
   .footer-grid { grid-template-columns: 1fr; }
 
