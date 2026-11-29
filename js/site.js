@@ -78,7 +78,6 @@
     var scenes = Array.prototype.slice.call(splash.querySelectorAll(".scene"));
     var films = scenes.map(function (scene) { return scene.querySelector("video"); });
     var tabs = Array.prototype.slice.call(splash.querySelectorAll("[data-scene-tab]"));
-    var segs = Array.prototype.slice.call(splash.querySelectorAll(".seg"));
     var caption = document.getElementById("scene-caption");
     var index = 0;
     var timer = null;
@@ -111,13 +110,23 @@
 
     function mark(current) {
       tabs.forEach(function (tab, i) {
-        var on = i === current;
-        tab.classList.toggle("is-active", on);
-        tab.setAttribute("aria-selected", on ? "true" : "false");
+        if (i === current) tab.setAttribute("aria-current", "true");
+        else tab.removeAttribute("aria-current");
       });
-      segs.forEach(function (seg, i) {
-        seg.classList.toggle("is-on", i < current);
+    }
+
+    // Each bar fills as its film plays: earlier scenes stay full, later ones empty.
+    function fill() {
+      tabs.forEach(function (tab, i) {
+        var amount = i < index ? 1 : 0;
+        if (i === index) {
+          var film = films[i];
+          if (reduced || !film) amount = 1;
+          else amount = film.duration ? Math.min(1, film.currentTime / film.duration) : 0;
+        }
+        tab.style.setProperty("--played", amount.toFixed(4));
       });
+      window.requestAnimationFrame(fill);
     }
 
     function label() {
@@ -210,6 +219,7 @@
     });
 
     show(0);
+    fill();
   }
 
   // Films sit over a still render and are revealed once they are really playing.

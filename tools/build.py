@@ -274,11 +274,13 @@ def home():
             f'<div class="scene{active}" data-caption="{label}" style="--focus: {position}">'
             f'{still}{film(slug, preload=preload)}</div>'
         )
-    scene_tabs = '<span class="seg"></span>'.join(
-        '<button type="button" data-scene-tab="{0}"{1} aria-selected="{2}">{3:02d}</button>'.format(
-            n, ' class="is-active"' if n == 0 else "", "true" if n == 0 else "false", n + 1
+    # One small bar per scene; site.js fills each as its film plays.
+    scene_tabs = "".join(
+        '<button type="button" class="bar" data-scene-tab="{0}" aria-label="Show {1}"{2}>'
+        '<span class="bar-track"><span class="bar-fill"></span></span></button>'.format(
+            n, label, ' aria-current="true"' if n == 0 else ""
         )
-        for n in range(len(scenes))
+        for n, (_slug, label, _position) in enumerate(scenes)
     )
     client_door = CONTENT["client"]["residential"][0]
     sketch_door = sketch("colosseum")
