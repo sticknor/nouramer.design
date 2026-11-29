@@ -66,7 +66,7 @@ PROJECTS = [
         "key": "cultural",
         "year": "2023",
         "kind": "Academic",
-        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray, D5",
+        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray, D5, Revit",
         "lead": "Juxtaposition of masses, material and light.",
         "description": [
             "Rooted in the philosophy of light versus darkness, the design explores the transformative "
@@ -88,7 +88,7 @@ PROJECTS = [
         "key": "cultural",
         "year": "2022",
         "kind": "Academic",
-        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray",
+        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray, Revit",
         "lead": "A response to site.",
         "description": [
             "Born from the restless movement of ships navigating the waters of Port Said, the design draws "
@@ -113,7 +113,7 @@ PROJECTS = [
         "key": "high-rise",
         "year": "2023",
         "kind": "Academic",
-        "software": "Rhino, Lumion, V-Ray, Photoshop, AutoCAD, InDesign, SketchUp",
+        "software": "Rhino, Lumion, V-Ray, Photoshop, AutoCAD, InDesign, SketchUp, Revit",
         "lead": "A different approach to a vertical green garden.",
         "description": [
             "Inspired by Zaha Hadid Architects’s Leeza SOHO Tower in Beijing, the design explores the "
@@ -136,7 +136,7 @@ PROJECTS = [
         "key": "residential",
         "year": "2022",
         "kind": "Academic",
-        "software": "SketchUp, Lumion, V-Ray, AutoCAD",
+        "software": "SketchUp, Lumion, V-Ray, AutoCAD, Revit",
         "lead": "Cultural impact on modernism.",
         "description": [
             "The concept explores a dialogue between heritage and futurism, blending with the historical "
