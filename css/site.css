@@ -351,6 +351,9 @@ body.home .site-footer {
   text-wrap: balance;
 }
 
+/* One sentence per line. */
+.splash h1 span { display: block; }
+
 .scene-controls {
   display: flex;
   align-items: center;
@@ -1397,7 +1400,8 @@ html.is-unlocked .library { display: block; }
 
   .splash-ui { bottom: 20px; }
 
-  .splash h1 { font-size: 40px; }
+  /* Sized so each sentence of the headline stays on one line. */
+  .splash h1 { font-size: min(40px, calc((100vw - 40px) / 9.9)); }
 
   .section-head h2,
   .page-title,

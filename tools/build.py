@@ -293,7 +293,7 @@ def home():
       <div class="splash-ui wrap">
         <div class="splash-copy">
           <p class="label" id="scene-caption">{scenes[0][1]}</p>
-          <h1>Buildings designed for impact</h1>
+          <h1><span>Design with presence.</span> <span>Spaces with purpose.</span></h1>
         </div>
         <div class="scene-controls">
           {scene_tabs}
