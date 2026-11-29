@@ -1159,7 +1159,12 @@ html.is-unlocked .library { display: block; }
 
 .about-hero .portrait { aspect-ratio: 3 / 4; }
 
-.downloads { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; }
+/* The About intro: one line each for the three titles, then the belief a little apart. */
+.lines { list-style: none; padding: 0; }
+
+.lines li + li { margin-top: 0.2em; }
+
+.lines li:last-child { margin-top: 0.8em; }
 
 .contact { padding-top: 72px; }
 
@@ -1251,7 +1256,7 @@ html.is-unlocked .library { display: block; }
 .close-band {
   display: flex;
   justify-content: space-between;
-  align-items: end;
+  align-items: center;
   gap: 24px;
   margin-top: 88px;
   padding-top: 48px;
@@ -1267,6 +1272,9 @@ html.is-unlocked .library { display: block; }
 .close-band p { color: var(--muted); text-align: right; }
 
 .close-band a { color: var(--text); }
+
+/* The arrow stands alone beside the heading, so it is sized to match it. */
+.close-arrow { font-size: clamp(28px, 3.4vw, 40px); line-height: 1; }
 
 .site-footer {
   border-top: 1px solid var(--line);

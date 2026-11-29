@@ -921,15 +921,18 @@ def about():
       <h3 class="resume-heading">{heading}</h3>
       <ol class="timeline">{''.join(items)}</ol>"""
         )
-    headshot = {"src": "/assets/about/headshot.webp", "w": 576, "h": 768}
+    headshot = {"src": "/assets/about/headshot-centred.webp", "w": 564, "h": 752}
     main = f"""
     <section class="about-hero wrap">
       <div>
         <p class="label">About</p>
         <h1>Nour Amer</h1>
-        <p class="statement">Architect, LEED Green Associate and Master’s candidate. I believe architecture and art are welded together to change how people feel in a place.</p>
-        <p class="lede" style="margin-top:18px">Biography to come.</p>
-        <p class="downloads"><a href="/files/nour-amer-resume.pdf">Resume PDF</a><a href="/files/nour-amer-portfolio.pdf">Portfolio PDF</a></p>
+        <ul class="statement lines">
+          <li>Architect</li>
+          <li>LEED Green Associate</li>
+          <li>Master’s candidate in Architecture</li>
+          <li>I believe architecture and art are welded together to change how people feel in a place.</li>
+        </ul>
       </div>
       <div class="ph portrait">{img(headshot, "Nour Amer in front of the Colosseum in Rome", eager=True)}</div>
     </section>
@@ -945,8 +948,8 @@ def about():
       <div class="skill-grid">{skills}</div>
     </section>
     <section class="close-band wrap">
-      <h2>Let’s build<br>something.</h2>
-      <p><a href="/contact/">Get in touch →</a></p>
+      <h2><a href="/contact/">Get in touch</a></h2>
+      <p><a class="close-arrow" href="/contact/" aria-label="Get in touch">→</a></p>
     </section>
 """
     write("about/index.html", page(
