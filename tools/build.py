@@ -41,7 +41,7 @@ PROJECTS = [
         "key": "research",
         "year": "2024",
         "kind": "Academic",
-        "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop",
+        "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop, V-Ray, D5",
         "lead": "An architecture that moves.",
         "description": [
             "Inspired by the effortless agility of the manta ray, the design translates its fluid movement "
@@ -66,7 +66,7 @@ PROJECTS = [
         "key": "cultural",
         "year": "2023",
         "kind": "Academic",
-        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp",
+        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray, D5",
         "lead": "Juxtaposition of masses, material and light.",
         "description": [
             "Rooted in the philosophy of light versus darkness, the design explores the transformative "
