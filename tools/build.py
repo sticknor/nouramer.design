@@ -491,7 +491,6 @@ def design_index():
         )
     main = f"""
     <section class="page-intro wrap">
-      <p class="label">Index / Design</p>
       <h1 class="page-title">Design</h1>
       <p class="lede">Academic projects — research, cultural, high-rise, residential and hospitality — each documented from concept to drawing set.</p>
     </section>
@@ -678,7 +677,6 @@ def client_work():
 
     main = f"""
     <section class="page-intro wrap">
-      <p class="label">Index / Client work</p>
       <h1 class="page-title">Client Work</h1>
       <p class="lede">Interiors delivered for private clients since 2022 — homes shaped by their stories, and clinics organized for care.</p>
     </section>
@@ -744,7 +742,6 @@ def technical_drawings():
     </div>
     <div class="library" id="library">
       <section class="page-intro wrap">
-        <p class="label">Index / Technical drawings</p>
         <h1 class="page-title">Technical Drawings</h1>
         <p class="lede">Construction sets for the academic projects. Download a full PDF, or browse sheets by project and by drawing type.</p>
       </section>
@@ -781,7 +778,6 @@ def sketches():
     )
     main = f"""
     <section class="page-intro sketch-intro wrap">
-      <p class="label">Index / Sketches</p>
       <h1 class="page-title">Sketches</h1>
       <p class="lede">“Perspective is more than how we see a space — it is how we perceive, interpret, experience, and ultimately shape it through design.”</p>
     </section>
