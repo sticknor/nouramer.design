@@ -394,6 +394,9 @@ body.home .site-footer {
   letter-spacing: -0.025em;
 }
 
+/* The home statement is a full paragraph, so it gets a wider measure. */
+.practice .statement { max-width: 30em; text-wrap: pretty; }
+
 .inline-links {
   display: flex;
   gap: 22px;
@@ -1435,6 +1438,8 @@ html.is-unlocked .library { display: block; }
   .skill-grid { gap: 18px; }
 
   .practice { padding-top: 72px; }
+
+  .practice .statement { font-size: 22px; }
 
   .hero { min-height: 70vh; }
 }

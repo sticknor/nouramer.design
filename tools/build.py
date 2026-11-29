@@ -314,7 +314,7 @@ def home():
     <div class="home-body">
     <section class="practice wrap" id="practice">
       <p class="label">Practice</p>
-      <p class="statement">Nour Amer is an architect whose work moves between sculptural, climate-driven form and the precise needs of the people who use a building.</p>
+      <p class="statement">For me, a building succeeds when it captivates people and moves them. I create sculptural, climate-driven spaces that are visually intriguing and remarkably striking, the kind of architecture people stop to look at. Underneath that visual presence is a deeper purpose: to stir emotion, inspire, and care for the well-being of the people who use each space.</p>
       <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/contact/">Contact</a></p>
     </section>
     <section class="section wrap">
