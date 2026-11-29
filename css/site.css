@@ -497,15 +497,11 @@ body.home .site-footer {
   object-fit: cover;
 }
 
-/* The tile's other images sit on top of the first, hidden. While the pointer rests
-   on the tile, site.js fades them in one at a time — the same fade the project
-   cards use for their second render. */
+/* A second image sits on top of the first and shows on hover, exactly as the
+   project cards' second render does (.ph-alt above). */
 .door-media img + img { opacity: 0; transition: opacity 200ms ease; }
 
-.door-media img.is-on { opacity: 1; z-index: 2; }
-
-/* The outgoing image stays solid underneath while the next fades in over it. */
-.door-media img.is-under { opacity: 1; z-index: 1; transition: none; }
+.door:hover .door-media img + img { opacity: 1; }
 
 .door-copy {
   display: flex;

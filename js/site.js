@@ -238,67 +238,6 @@
     film.addEventListener("playing", function () { film.classList.add("is-ready"); });
   });
 
-  // Home tiles: while the pointer rests on one, its other images fade in one after
-  // another, with the same fade the project cards use for their second render.
-  // On leaving, the tile fades back to its first image, as the cards do.
-  document.querySelectorAll("[data-cycle]").forEach(function (door) {
-    if (reduced) return;
-    var shots = Array.prototype.slice.call(door.querySelectorAll(".door-media img"));
-    if (shots.length < 2) return;
-
-    var FADE = 200; // matches the fade in site.css
-    var STEP = 1500;
-    var at = 0;
-    var timer = null;
-
-    function load() {
-      shots.forEach(function (shot) { shot.loading = "eager"; });
-    }
-
-    // The first image is always there underneath; the others fade in and out over it.
-    function show(next) {
-      var from = shots[at];
-      var to = shots[next];
-      if (at > 0 && next > 0) {
-        // Keep the outgoing image solid underneath until the next has faded in.
-        from.classList.add("is-under");
-        window.setTimeout(function () { from.classList.remove("is-under"); }, FADE);
-      }
-      if (at > 0) from.classList.remove("is-on");
-      if (next > 0) to.classList.add("is-on");
-      at = next;
-    }
-
-    // Moves on one image. Returns false if the next one has not loaded yet.
-    function advance() {
-      var next = (at + 1) % shots.length;
-      if (!shots[next].complete || !shots[next].naturalWidth) return false;
-      show(next);
-      return true;
-    }
-
-    function tick() {
-      timer = window.setTimeout(tick, advance() ? STEP : 250);
-    }
-
-    function start() {
-      if (timer) return;
-      load();
-      tick();
-    }
-
-    function end() {
-      if (timer) window.clearTimeout(timer);
-      timer = null;
-      show(0);
-    }
-
-    door.addEventListener("mouseenter", start);
-    door.addEventListener("mouseleave", end);
-    door.addEventListener("focusin", start);
-    door.addEventListener("focusout", end);
-  });
-
   document.querySelectorAll("[data-filter-group]").forEach(function (group) {
     var buttons = group.querySelectorAll("[data-filter]");
     var rows = group.querySelectorAll("[data-type]");

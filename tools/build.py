@@ -220,7 +220,7 @@ def page(title, description, body_class, current, main):
     <div class="wrap footer-grid">
       <div>
         <p class="wordmark">Nour Amer</p>
-        <p class="footer-cred">Architect<br>LEED Green Associate<br>Master’s candidate in Architecture<br>NY, New York</p>
+        <p class="footer-cred">Architect<br>LEED Green Associate<br>Master’s candidate in Architecture<br>Based in NY, New York</p>
       </div>
       <div>
         <p class="label footer-label">Index</p>
@@ -307,18 +307,13 @@ def home():
         )
         for n, (_slug, label, _position) in enumerate(scenes)
     )
-    # Each tile shows its first image; site.js fades the others in, one at a time,
-    # while the pointer rests on the tile.
-    residential = CONTENT["client"]["residential"]
-    healthcare = CONTENT["client"]["healthcare"]
-    client_shots = [residential[0], healthcare[0], residential[4], healthcare[5]]
-    sketch_shots = [
-        sketch(name)
-        for name in ("colosseum", "sultan-hassan-mosque", "sagrada-familia-trevi", "qalawun-complex")
-    ]
+    # Each tile shows its first image and flips to a second one on hover, the same
+    # way the project cards do.
+    client_shots = [CONTENT["client"]["residential"][0], CONTENT["client"]["healthcare"][0]]
+    sketch_shots = [sketch("colosseum"), sketch("sultan-hassan-mosque")]
 
     def door_shots(shots, alt):
-        return img(shots[0], alt) + "".join(img(shot, "") for shot in shots[1:])
+        return img(shots[0], alt) + img(shots[1], "")
 
     main = f"""
     <section class="splash" aria-label="Selected scenes">
@@ -358,11 +353,11 @@ def home():
     </section>
     <section class="section wrap">
       <div class="doors">
-        <a class="door" href="/client-work/" data-cycle>
+        <a class="door" href="/client-work/">
           <div class="door-media">{door_shots(client_shots, "Residential interior")}</div>
           <div class="door-copy"><h2>Client Work</h2><p>Residential / Healthcare</p></div>
         </a>
-        <a class="door" href="/sketches/" data-cycle>
+        <a class="door" href="/sketches/">
           <div class="door-media">{door_shots(sketch_shots, "Sketch of the Colosseum")}</div>
           <div class="door-copy"><h2>Sketches</h2><p>Studies and observations</p></div>
         </a>
