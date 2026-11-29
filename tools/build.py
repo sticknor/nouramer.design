@@ -18,7 +18,7 @@ def stamped(url):
     return f"{url}?v={digest}"
 
 
-EMAIL = "nouryassersamer@gmail.com"
+EMAIL = "nouryasseramer1@gmail.com"
 PHONE = "+1 (412) 868-8553"
 LINKEDIN = "https://www.linkedin.com/in/nouramerr/"
 TEL = "+14128688553"
@@ -965,18 +965,18 @@ def contact():
     main = f"""
     <section class="contact wrap">
       <p class="label">Contact</p>
-      <h1>Let’s build<br>something.</h1>
+      <h1>Get in touch.</h1>
       <dl class="contact-rows">
         <div><dt class="label">Email</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div>
         <div><dt class="label">Phone</dt><dd><a href="tel:{TEL}">{PHONE}</a></dd></div>
         <div><dt class="label">LinkedIn</dt><dd><a href="{LINKEDIN}" target="_blank" rel="noopener">linkedin.com/in/nouramerr</a></dd></div>
-        <div><dt class="label">Based in</dt><dd>New York City</dd></div>
+        <div><dt class="label">Based in</dt><dd>New York, NY</dd></div>
       </dl>
     </section>
 """
     write("contact/index.html", page(
         "Contact — Nour Amer",
-        "Contact Nour Amer, architect based in New York City.",
+        "Contact Nour Amer, architect based in New York, NY.",
         "page",
         "contact",
         main,
