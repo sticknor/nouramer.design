@@ -111,10 +111,19 @@ PROJECTS = [
         "location": "New Capital, Egypt",
         "type": "High-rise",
         "key": "high-rise",
-        "year": "—",
+        "year": "2023",
         "kind": "Academic",
-        "software": "—",
-        "lead": "Concept line to come.",
+        "software": "Rhino, Lumion, V-Ray, Photoshop, AutoCAD, InDesign, SketchUp",
+        "lead": "A different approach to a vertical green garden.",
+        "description": [
+            "Inspired by Zaha Hadid Architects’s Leeza SOHO Tower in Beijing, the design explores the "
+            "relationship between aerodynamics, movement, and sustainable architecture. The form is shaped "
+            "to work with the wind, allowing air to glide along the façade as the tower rotates through "
+            "90 degrees, reducing wind impact and creating a dynamic architectural expression.",
+            "At its core, the design integrates sustainability through a central atrium of cascading sky "
+            "gardens, bringing natural light, greenery, and ventilation deep into the building. The result "
+            "is a tower that moves with the forces of nature while creating its own internal ecosystem.",
+        ],
         "sheets": "Plans · Sections · Details",
     },
     {
