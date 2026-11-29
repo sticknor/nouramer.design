@@ -198,7 +198,7 @@
         }
       ],
       "closing": {
-        "src": "/assets/design/the-shipwreck/closing.webp",
+        "src": "/assets/design/the-shipwreck/closing-colour.webp",
         "w": 1024,
         "h": 1024,
         "focus": "center 30%"
