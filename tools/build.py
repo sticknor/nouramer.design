@@ -39,7 +39,7 @@ PROJECTS = [
         "location": "Marsa Alam, Egypt",
         "type": "Research",
         "key": "research",
-        "year": "2023",
+        "year": "2024",
         "kind": "Academic",
         "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop",
         "lead": "A research facility caught between two states — gliding above the land and diving toward the water.",
