@@ -187,11 +187,6 @@
           "h": 848
         },
         {
-          "src": "/assets/design/the-shipwreck/render-4.webp",
-          "w": 1024,
-          "h": 1024
-        },
-        {
           "src": "/assets/design/the-shipwreck/render-5.webp",
           "w": 1200,
           "h": 896
@@ -204,8 +199,9 @@
       ],
       "closing": {
         "src": "/assets/design/the-shipwreck/closing.webp",
-        "w": 2000,
-        "h": 1493
+        "w": 1024,
+        "h": 1024,
+        "focus": "center 30%"
       },
       "diagrams": [
         {

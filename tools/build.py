@@ -67,7 +67,7 @@ PROJECTS = [
         "year": "2023",
         "kind": "Academic",
         "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp",
-        "lead": "Concept line to come.",
+        "lead": "Juxtaposition of masses, material and light.",
         "sheets": "Plans · Sections · Details",
     },
     {
@@ -520,9 +520,12 @@ def project_page(index):
         active = " is-active" if name == "elevations" else ""
         return f'<div class="draw-panel{layout}{active}" data-panel="{name}">{buttons}</div>'
 
+    # The closing image fills the width and is trimmed top and bottom on wide screens;
+    # an optional "focus" in content.json says which part to keep in view.
+    closing_focus = (pics["closing"] or {}).get("focus")
     closing = f"""
     <div class="closing">
-      {img(pics["closing"], f"{title} render")}
+      {img(pics["closing"], f"{title} render", style=f"object-position: {closing_focus}" if closing_focus else "")}
     </div>""" if pics["closing"] else ""
 
     # A project's written description shows under its lead line once it has one:
