@@ -348,6 +348,7 @@ body.home .site-footer {
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 1.05;
+  text-wrap: balance;
 }
 
 .scene-controls {
