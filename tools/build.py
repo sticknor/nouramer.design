@@ -924,7 +924,7 @@ def about():
       <h3 class="resume-heading">{heading}</h3>
       <ol class="timeline">{''.join(items)}</ol>"""
         )
-    headshot = {"src": "/assets/about/headshot-centred.webp", "w": 564, "h": 752}
+    headshot = {"src": "/assets/about/headshot-full.webp", "w": 1024, "h": 768}
     main = f"""
     <section class="about-hero wrap">
       <div>
@@ -942,7 +942,7 @@ def about():
     <section class="block wrap" id="resume">
       <div class="section-head">
         <h2>Resume</h2>
-        <a class="more" href="/files/nour-amer-resume.pdf">Download PDF</a>
+        <a class="more" href="/files/nour-amer-resume.pdf" target="_blank" rel="noopener">Download PDF</a>
       </div>
       {''.join(groups)}
     </section>

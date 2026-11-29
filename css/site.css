@@ -1159,12 +1159,21 @@ html.is-unlocked .library { display: block; }
 
 .about-hero .portrait { aspect-ratio: 3 / 4; }
 
-/* The About intro: one line each for the three titles, then the belief a little apart. */
+/* The photo is landscape and she stands just left of its middle, so the upright frame
+   crops it with CSS and this position puts her in the centre of the frame. */
+.about-hero .portrait img { object-fit: cover; object-position: 46.5% 50%; }
+
+/* The About intro: one line each for the three titles, then the belief smaller and a little apart. */
 .lines { list-style: none; padding: 0; }
 
 .lines li + li { margin-top: 0.2em; }
 
-.lines li:last-child { margin-top: 0.8em; }
+.lines li:last-child {
+  margin-top: 20px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
 
 .contact { padding-top: 72px; }
 
