@@ -242,6 +242,20 @@ def page(title, description, body_class, current, main):
 """
 
 
+def rail_arrows(what):
+    """The pair of small arrows at the top right of every sideways-scrolling row."""
+    return (
+        '<div class="rail-nav">'
+        f'<button type="button" data-dir="-1" aria-label="Previous {what}" disabled>←</button>'
+        f'<button type="button" data-dir="1" aria-label="Next {what}">→</button>'
+        "</div>"
+    )
+
+
+# The thin line under a sideways-scrolling row that shows how far along it is.
+RAIL_PROGRESS = '<div class="rail-progress" aria-hidden="true"><span></span></div>'
+
+
 def thumb_pair(project):
     """Project thumbnail, with a second render that shows on hover when there is one."""
     pics = images(project["slug"])
@@ -334,18 +348,15 @@ def home():
     <section class="section wrap" data-rail>
       <div class="section-head">
         <h2>Selected Design</h2>
-        <a class="more" href="/design/">View all</a>
-      </div>
-      <div class="rail">
-        {''.join(cards)}
-      </div>
-      <div class="rail-foot">
-        <div class="rail-progress" aria-hidden="true"><span></span></div>
-        <div class="rail-nav">
-          <button type="button" data-dir="-1" aria-label="Previous projects" disabled>←</button>
-          <button type="button" data-dir="1" aria-label="Next projects">→</button>
+        <div class="rail-tools">
+          <a class="more" href="/design/">View all</a>
+          {rail_arrows("projects")}
         </div>
       </div>
+      <div class="rail" data-rail-track>
+        {''.join(cards)}
+      </div>
+      {RAIL_PROGRESS}
     </section>
     <section class="section wrap">
       <div class="doors">
@@ -448,9 +459,13 @@ def project_page(index):
         for i, (item, shape) in enumerate(zip(gallery, shapes))
     )
     gallery_section = f"""
-    <section class="block wrap" id="gallery">
-      <h2>Gallery</h2>
-      <div class="gallery" style="--ratio: {ratio}">{renders}</div>
+    <section class="block wrap" id="gallery" data-rail>
+      <div class="gallery-head">
+        <h2>Gallery</h2>
+        {rail_arrows(title + " renders")}
+      </div>
+      <div class="gallery" style="--ratio: {ratio}" data-rail-track>{renders}</div>
+      {RAIL_PROGRESS}
     </section>""" if gallery else ""
     gallery_link = '<a href="#gallery">Gallery</a>' if gallery else ""
 
@@ -566,14 +581,10 @@ def client_work():
           <h2>{title}</h2>
           <p class="label">{len(captions)} renders</p>
         </div>
-        <div class="rail-nav">
-          <span class="counter"></span>
-          <button type="button" data-dir="-1" aria-label="Previous {title} renders" disabled>←</button>
-          <button type="button" data-dir="1" aria-label="Next {title} renders">→</button>
-        </div>
+        {rail_arrows(title + " renders")}
       </div>
-      <div class="rail">{items}</div>
-      <div class="rail-progress" aria-hidden="true"><span></span></div>
+      <div class="rail" data-rail-track>{items}</div>
+      {RAIL_PROGRESS}
     </section>"""
 
     main = f"""

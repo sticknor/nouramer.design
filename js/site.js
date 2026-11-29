@@ -328,43 +328,39 @@
     });
   });
 
+  // Every sideways-scrolling row works the same way: two arrows step through it
+  // and a line underneath shows how far along it is.
   document.querySelectorAll("[data-rail]").forEach(function (rail) {
-    var scroller = rail.querySelector(".rail");
-    var items = scroller.querySelectorAll(".rail-item");
+    var scroller = rail.querySelector("[data-rail-track]");
+    if (!scroller) return;
+    var items = scroller.children;
     var prev = rail.querySelector("[data-dir='-1']");
     var next = rail.querySelector("[data-dir='1']");
-    var counter = rail.querySelector(".counter");
     var bar = rail.querySelector(".rail-progress span");
     if (!items.length) return;
 
-    function visibleCount() {
-      var width = items[0].getBoundingClientRect().width;
-      var gap = 24;
-      return Math.max(1, Math.round((scroller.clientWidth + gap) / (width + gap)));
+    // The width of one item plus the gap after it.
+    function stride() {
+      var gap = parseFloat(window.getComputedStyle(scroller).columnGap) || 0;
+      return { item: items[0].getBoundingClientRect().width, gap: gap };
     }
 
     function update() {
-      var width = items[0].getBoundingClientRect().width + 24;
-      var first = Math.round(scroller.scrollLeft / width);
-      var count = visibleCount();
-      var start = Math.min(first + 1, items.length);
-      var end = Math.min(first + count, items.length);
-      if (counter) {
-        counter.textContent = String(start).padStart(2, "0") + "–" + String(end).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
-      }
+      var size = stride();
+      var count = Math.max(1, Math.round((scroller.clientWidth + size.gap) / (size.item + size.gap)));
+      var max = scroller.scrollWidth - scroller.clientWidth;
       if (prev) prev.disabled = scroller.scrollLeft <= 2;
-      if (next) next.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+      if (next) next.disabled = scroller.scrollLeft >= max - 2;
       if (bar) {
-        var max = scroller.scrollWidth - scroller.clientWidth;
         var ratio = max <= 0 ? 1 : (scroller.scrollLeft / max);
-        var span = items.length === 0 ? 1 : count / items.length;
+        var span = Math.min(1, count / items.length);
         bar.style.width = Math.min(100, (span + (1 - span) * ratio) * 100) + "%";
       }
     }
 
     function step(direction) {
-      var width = items[0].getBoundingClientRect().width + 24;
-      scroller.scrollBy({ left: direction * width, behavior: reduced ? "auto" : "smooth" });
+      var size = stride();
+      scroller.scrollBy({ left: direction * (size.item + size.gap), behavior: reduced ? "auto" : "smooth" });
     }
 
     if (prev) prev.addEventListener("click", function () { step(-1); });

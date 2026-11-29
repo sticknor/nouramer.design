@@ -700,6 +700,21 @@ body.home .site-footer {
   margin-bottom: 24px;
 }
 
+.gallery-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.gallery-head h2 { margin-bottom: 0; }
+
+/* The gallery is a grid here; its arrows and progress line appear on phones,
+   where it becomes a sideways-scrolling row. */
+.gallery-head .rail-nav,
+.gallery + .rail-progress { display: none; }
+
 /* Twelve columns: a large lead render beside two smaller ones, then rows of halves or thirds. */
 .gallery {
   display: grid;
@@ -875,18 +890,23 @@ body.home .site-footer {
   letter-spacing: -0.03em;
 }
 
-.rail-nav { display: flex; align-items: center; gap: 10px; }
-
-.counter { color: var(--muted); font-size: 13px; min-width: 7em; text-align: right; }
+/* The same two small arrows sit at the top right of every sideways-scrolling row. */
+.rail-nav { display: flex; align-items: center; gap: 6px; }
 
 .rail-nav button {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
   border-radius: 50%;
   border: 1px solid #3a3a3a;
   background: transparent;
   color: var(--text);
+  font-size: 12px;
+  line-height: 1;
 }
+
+/* A link and the arrows together, at the end of a section heading. */
+.rail-tools { display: flex; align-items: center; gap: 20px; }
 
 .rail-nav button:disabled { opacity: 0.35; }
 
@@ -922,16 +942,6 @@ body.home .site-footer {
   width: 0;
   background: var(--text);
 }
-
-/* Progress line with the arrows beside it, under a rail. */
-.rail-foot {
-  display: flex;
-  align-items: center;
-  gap: var(--gap);
-  margin-top: 16px;
-}
-
-.rail-foot .rail-progress { flex: 1; margin-top: 0; }
 
 .gate {
   position: relative;
@@ -1391,25 +1401,32 @@ html.is-unlocked .library { display: block; }
 
   .contact-rows > div { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; }
 
-  /* The gallery becomes a row you swipe through. */
+  /* The gallery becomes a sideways-scrolling row, sized like every other one. */
   .gallery {
     display: flex;
-    gap: 12px;
-    margin-inline: calc(var(--pad) * -1);
-    padding-inline: var(--pad);
+    gap: var(--gap);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--pad);
     scrollbar-width: none;
+    padding-bottom: 8px;
   }
 
   .gallery::-webkit-scrollbar { display: none; }
+
+  .gallery-head .rail-nav { display: flex; }
+
+  /* Keeps the heading on one line beside "View all" and the arrows. */
+  [data-rail] .section-head h2 { font-size: clamp(22px, 6.4vw, 28px); }
+
+  .rail-tools { gap: 14px; }
+
+  .gallery + .rail-progress { display: block; }
 
   .render,
   .render.is-lead,
   .render.is-half,
   .render.is-full {
-    flex: 0 0 86%;
+    flex: 0 0 78%;
     scroll-snap-align: start;
     aspect-ratio: var(--ratio, 3 / 2);
   }
