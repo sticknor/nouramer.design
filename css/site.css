@@ -169,18 +169,40 @@ html.is-unlocked .lock { display: none; }
   color: var(--text);
 }
 
-.menu-count {
-  font-size: 14px;
-  letter-spacing: 0;
-  color: var(--muted);
-}
-
 .menu-sub {
   display: flex;
   gap: 18px;
   margin: 8px 0 18px;
   color: var(--muted);
   font-size: 15px;
+}
+
+/* Navigation options grow under the pointer (or keyboard focus), so it is clear
+   which one is about to be chosen. Scaling leaves the neighbours where they are. */
+.primary-nav a,
+.menu-link,
+.menu-expand,
+.menu-sub a {
+  transform-origin: left center;
+  transition: transform 160ms ease, color 160ms ease;
+}
+
+.primary-nav a { transform-origin: center; }
+
+.primary-nav a:focus-visible { transform: scale(1.2); color: var(--text); }
+
+.menu-link:focus-visible,
+.menu-expand:focus-visible { transform: scale(1.15); }
+
+.menu-sub a:focus-visible { transform: scale(1.15); color: var(--text); }
+
+@media (hover: hover) {
+  .primary-nav a:hover { transform: scale(1.2); color: var(--text); }
+
+  .menu-link:hover,
+  .menu-expand:hover { transform: scale(1.15); }
+
+  .menu-sub a:hover { transform: scale(1.15); color: var(--text); }
 }
 
 .menu-expand { display: none; }

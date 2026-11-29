@@ -186,7 +186,7 @@ def page(title, description, body_class, current, main):
   </header>
   <div id="site-menu" class="menu" hidden>
     <nav class="menu-list" aria-label="Sections">
-      <a class="menu-link" href="/design/" data-preview="Design — five projects" data-preview-img="{preview['design']}">Design <span class="menu-count">05</span></a>
+      <a class="menu-link" href="/design/" data-preview="Design — five projects" data-preview-img="{preview['design']}">Design</a>
       <div class="menu-client">
         <a class="menu-link" href="/client-work/" data-preview="Client Work — residential and healthcare" data-preview-img="{preview['client']}">Client Work</a>
         <button class="menu-expand" type="button" aria-expanded="false" aria-controls="menu-client-sub">Client Work</button>
