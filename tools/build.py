@@ -149,20 +149,23 @@ PROJECTS = [
         ],
         "sheets": "Plans · Sections · Details",
     },
-    # Location, year, software, concept line and description are still to come for this
-    # one. An empty location or lead is simply left off the pages.
     {
         "slug": "the-all-views-restaurant",
         "num": "06",
         "title": "The All Views Restaurant",
         "programme": "Restaurant",
-        "location": "",
+        "location": "Ain El Sira, Egypt",
         "type": "Hospitality",
         "key": "hospitality",
-        "year": "—",
+        "year": "2021",
         "kind": "Academic",
-        "software": "—",
-        "lead": "",
+        "software": "Revit, Lumion, AutoCAD, Photoshop, InDesign, SketchUp",
+        "lead": "Segmentation as a design intent.",
+        "description": [
+            "The concept was initiated to provide a full view of the lake in Ain El Sira, "
+            "aiming to create a comfortable and luxurious experience for the guests. The "
+            "design was created through five 20-degree rotations.",
+        ],
         "sheets": "Plans · Sections · Details",
     },
 ]
