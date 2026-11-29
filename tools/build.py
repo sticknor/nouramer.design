@@ -186,7 +186,7 @@ def page(title, description, body_class, current, main):
   </header>
   <div id="site-menu" class="menu" hidden>
     <nav class="menu-list" aria-label="Sections">
-      <a class="menu-link" href="/design/" data-preview="Design — five projects" data-preview-img="{preview['design']}">Design</a>
+      <a class="menu-link" href="/design/" data-preview="Design — academic projects" data-preview-img="{preview['design']}">Design</a>
       <div class="menu-client">
         <a class="menu-link" href="/client-work/" data-preview="Client Work — residential and healthcare" data-preview-img="{preview['client']}">Client Work</a>
         <button class="menu-expand" type="button" aria-expanded="false" aria-controls="menu-client-sub">Client Work</button>
@@ -202,7 +202,7 @@ def page(title, description, body_class, current, main):
     </nav>
     <figure class="menu-preview">
       <div class="preview-frame"><img src="{preview['design']}" alt="" data-preview-image loading="lazy" decoding="async"></div>
-      <figcaption data-preview-caption>Design — five projects</figcaption>
+      <figcaption data-preview-caption>Design — academic projects</figcaption>
     </figure>
     <div class="menu-contact">
       <p>
@@ -401,7 +401,7 @@ def design_index():
     <section class="page-intro wrap">
       <p class="label">Index / Design</p>
       <h1 class="page-title">Design</h1>
-      <p class="lede">Five academic projects — research, cultural, high-rise and residential — each documented from concept to drawing set.</p>
+      <p class="lede">Academic projects — research, cultural, high-rise and residential — each documented from concept to drawing set.</p>
     </section>
     <section class="wrap" data-filter-group>
       <div class="filters" role="group" aria-label="Filter projects">
@@ -419,7 +419,7 @@ def design_index():
 """
     write("design/index.html", page(
         "Design — Nour Amer",
-        "Five academic projects by Nour Amer, from research and cultural work to high-rise and residential.",
+        "Academic projects by Nour Amer, from research and cultural work to high-rise and residential.",
         "page",
         "design",
         main,
