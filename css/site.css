@@ -1169,7 +1169,7 @@ html.is-unlocked .library { display: block; }
 .lines li + li { margin-top: 0.2em; }
 
 .lines li:last-child {
-  margin-top: 20px;
+  margin-top: 40px;
   font-size: clamp(17px, 1.4vw, 20px);
   line-height: 1.5;
   letter-spacing: -0.01em;
