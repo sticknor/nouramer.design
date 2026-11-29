@@ -88,6 +88,9 @@
     var HALF = 300;
     // How long a finished film rests on its last frame before the next one comes in.
     var REST = 600;
+    // How long a scene is held when its film is missing or could not start.
+    var HOLD = 7000;
+    var held = 0;
     var changing = false;
     var target = 0;
 
@@ -101,11 +104,12 @@
     function wait() {
       stop();
       if (paused) return;
+      held = window.performance.now();
       timer = window.setTimeout(function () {
         var film = films[index];
         if (film && !film.paused && !film.ended) return;
         go(index + 1);
-      }, 7000);
+      }, HOLD);
     }
 
     function mark(current) {
@@ -115,15 +119,22 @@
       });
     }
 
-    // Each bar fills as its film plays: earlier scenes stay full, later ones empty.
+    // How far through the current scene we are, from 0 to 1.
+    function played() {
+      if (reduced) return 1;
+      var film = films[index];
+      if (film && film.ended) return 1;
+      // A film that is playing sets the pace (and reads 0 while it loads).
+      if (film && !film.paused) return film.duration ? film.currentTime / film.duration : 0;
+      // A scene whose film could not start fills over the time it is held.
+      return (window.performance.now() - held) / HOLD;
+    }
+
+    // Each bar fills as its scene plays: earlier scenes stay full, later ones empty.
     function fill() {
+      var now = Math.min(1, Math.max(0, played()));
       tabs.forEach(function (tab, i) {
-        var amount = i < index ? 1 : 0;
-        if (i === index) {
-          var film = films[i];
-          if (reduced || !film) amount = 1;
-          else amount = film.duration ? Math.min(1, film.currentTime / film.duration) : 0;
-        }
+        var amount = i < index ? 1 : i === index ? now : 0;
         tab.style.setProperty("--played", amount.toFixed(4));
       });
       window.requestAnimationFrame(fill);

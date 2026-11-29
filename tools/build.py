@@ -3,11 +3,21 @@
 
 Images and their captions are listed in tools/content.json.
 """
+import hashlib
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = json.loads((ROOT / "tools" / "content.json").read_text())
+
+
+def stamped(url):
+    """Adds a fingerprint of the file's contents to its address, so a browser
+    never pairs a freshly built page with an old copy of the stylesheet or script."""
+    digest = hashlib.sha256((ROOT / url.lstrip("/")).read_bytes()).hexdigest()[:10]
+    return f"{url}?v={digest}"
+
+
 EMAIL = "nouryassersamer@gmail.com"
 PHONE = "+1 (412) 868-8553"
 LINKEDIN = "https://www.linkedin.com/in/nouramerr/"
@@ -162,7 +172,7 @@ def page(title, description, body_class, current, main):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="{stamped('/css/site.css')}">
   <script>try{{if(sessionStorage.getItem("nouramer-gate")==="open")document.documentElement.classList.add("is-unlocked");}}catch(e){{}}</script>
 </head>
 <body class="{body_class}">
@@ -226,7 +236,7 @@ def page(title, description, body_class, current, main):
       </div>
     </div>
   </footer>
-  <script src="/js/site.js"></script>
+  <script src="{stamped('/js/site.js')}"></script>
 </body>
 </html>
 """
