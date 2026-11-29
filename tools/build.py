@@ -271,7 +271,7 @@ def home():
         still = img(images(slug)["hero"], label, eager=n == 0)
         preload = "auto" if n == 0 else "none"
         stills.append(
-            f'<div class="scene{active}" data-caption="Scene {n + 1:02d} — {label}" style="--focus: {position}">'
+            f'<div class="scene{active}" data-caption="{label}" style="--focus: {position}">'
             f'{still}{film(slug, preload=preload)}</div>'
         )
     scene_tabs = '<span class="seg"></span>'.join(
@@ -290,13 +290,11 @@ def home():
       </div>
       <div class="splash-ui wrap">
         <div class="splash-copy">
-          <p class="label" id="scene-caption">Scene 01 — M33, Marsa Alam</p>
+          <p class="label" id="scene-caption">{scenes[0][1]}</p>
           <h1>New main headline — copy to come</h1>
-          <button class="scroll-cue" type="button">Scroll</button>
         </div>
         <div class="scene-controls">
           {scene_tabs}
-          <button class="pause" type="button" aria-label="Pause scenes"><span class="icon-pause"></span><span class="icon-play"></span></button>
         </div>
       </div>
       <div class="splash-fade" aria-hidden="true"></div>

@@ -80,7 +80,6 @@
     var tabs = Array.prototype.slice.call(splash.querySelectorAll("[data-scene-tab]"));
     var segs = Array.prototype.slice.call(splash.querySelectorAll(".seg"));
     var caption = document.getElementById("scene-caption");
-    var pause = splash.querySelector(".pause");
     var index = 0;
     var timer = null;
     var paused = reduced;
@@ -209,31 +208,6 @@
         go(Number(tab.getAttribute("data-scene-tab")));
       });
     });
-
-    if (pause) {
-      if (reduced) pause.classList.add("is-paused");
-      pause.addEventListener("click", function () {
-        paused = !paused;
-        pause.classList.toggle("is-paused", paused);
-        pause.setAttribute("aria-label", paused ? "Play scenes" : "Pause scenes");
-        var film = films[index];
-        if (paused) {
-          stop();
-          if (film) film.pause();
-        } else {
-          if (film) film.play().catch(function () {});
-          wait();
-        }
-      });
-    }
-
-    var cue = splash.querySelector(".scroll-cue");
-    if (cue) {
-      cue.addEventListener("click", function () {
-        var target = document.getElementById("practice");
-        if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-      });
-    }
 
     show(0);
   }

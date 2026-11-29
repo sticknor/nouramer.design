@@ -328,7 +328,6 @@ body.home .site-footer {
 }
 
 .splash .label,
-.splash .scroll-cue,
 .splash .scene-controls button { color: #d9d9d9; }
 
 .splash .seg { background: rgba(255, 255, 255, 0.32); }
@@ -352,18 +351,6 @@ body.home .site-footer {
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 1.05;
-}
-
-.scroll-cue {
-  margin-top: 28px;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--muted);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 500;
 }
 
 .scene-controls {
@@ -390,40 +377,6 @@ body.home .site-footer {
 }
 
 .seg.is-on { background: var(--text); }
-
-.pause {
-  width: 36px;
-  height: 36px;
-  margin-left: 8px;
-  border: 1px solid #3a3a3a !important;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-
-.icon-pause,
-.icon-play { display: block; }
-
-.icon-pause {
-  width: 8px;
-  height: 10px;
-  border-left: 2px solid var(--text);
-  border-right: 2px solid var(--text);
-}
-
-.icon-play {
-  display: none;
-  width: 0;
-  height: 0;
-  border-left: 8px solid var(--text);
-  border-top: 5px solid transparent;
-  border-bottom: 5px solid transparent;
-  margin-left: 2px;
-}
-
-.pause.is-paused .icon-pause { display: none; }
-
-.pause.is-paused .icon-play { display: block; }
 
 .practice { padding-top: 112px; padding-bottom: 72px; }
 
