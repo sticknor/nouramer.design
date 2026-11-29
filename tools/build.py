@@ -42,7 +42,7 @@ PROJECTS = [
         "year": "2024",
         "kind": "Academic",
         "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop",
-        "lead": "A research facility caught between two states — gliding above the land and diving toward the water.",
+        "lead": "An architecture that moves.",
         "description": [
             "Inspired by the effortless agility of the manta ray, the design translates its fluid movement "
             "into architecture through sweeping curves, aerodynamic forms, and a continuous sense of motion. "
