@@ -641,10 +641,7 @@ def client_work():
         return f"""
     <section class="rail-block wrap" id="{anchor}" data-rail>
       <div class="rail-head">
-        <div>
-          <h2>{title}</h2>
-          <p class="label">{len(captions)} renders</p>
-        </div>
+        <h2>{title}</h2>
         {rail_arrows(title + " renders")}
       </div>
       <div class="rail" data-rail-track>{items}</div>
