@@ -855,13 +855,6 @@ body.home .site-footer {
   margin-inline: auto;
 }
 
-.closing img {
-  width: 100%;
-  height: auto;
-  max-height: 88vh;
-  object-fit: cover;
-}
-
 .pager {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -41,13 +41,13 @@
           "src": "/assets/design/m33/render-5.webp",
           "w": 1024,
           "h": 1024
+        },
+        {
+          "src": "/assets/design/m33/render-6.webp",
+          "w": 1024,
+          "h": 1024
         }
       ],
-      "closing": {
-        "src": "/assets/design/m33/closing.webp",
-        "w": 1024,
-        "h": 1024
-      },
       "diagrams": [
         {
           "src": "/assets/design/m33/diagram-1.webp",
@@ -187,6 +187,11 @@
           "h": 848
         },
         {
+          "src": "/assets/design/the-shipwreck/render-4.webp",
+          "w": 1024,
+          "h": 1024
+        },
+        {
           "src": "/assets/design/the-shipwreck/render-5.webp",
           "w": 1200,
           "h": 896
@@ -197,12 +202,6 @@
           "h": 896
         }
       ],
-      "closing": {
-        "src": "/assets/design/the-shipwreck/closing-colour.webp",
-        "w": 1024,
-        "h": 1024,
-        "focus": "center 30%"
-      },
       "diagrams": [
         {
           "src": "/assets/design/the-shipwreck/diagram-1.webp",
@@ -336,7 +335,6 @@
           "h": 848
         }
       ],
-      "closing": null,
       "diagrams": [
         {
           "src": "/assets/design/performing-arts-centre/diagram-1.webp",
@@ -438,7 +436,6 @@
       },
       "alt": null,
       "gallery": [],
-      "closing": null,
       "diagrams": [
         {
           "src": "/assets/design/the-green-everest/diagram-1.webp",
@@ -547,13 +544,13 @@
           "src": "/assets/design/student-housing/render-3.webp",
           "w": 2000,
           "h": 1333
+        },
+        {
+          "src": "/assets/design/student-housing/render-4.webp",
+          "w": 2000,
+          "h": 1333
         }
       ],
-      "closing": {
-        "src": "/assets/design/student-housing/closing.webp",
-        "w": 2000,
-        "h": 1333
-      },
       "diagrams": [
         {
           "src": "/assets/design/student-housing/diagram-1.webp",

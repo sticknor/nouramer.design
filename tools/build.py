@@ -123,13 +123,12 @@ PROJECTS = [
 ]
 
 
-def img(item, alt, eager=False, style=""):
+def img(item, alt, eager=False):
     """An <img> tag for an entry from content.json."""
     loading = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
-    style_attr = f' style="{style}"' if style else ""
     return (
         f'<img src="{item["src"]}" width="{item["w"]}" height="{item["h"]}" '
-        f'alt="{alt}" {loading} decoding="async"{style_attr}>'
+        f'alt="{alt}" {loading} decoding="async">'
     )
 
 
@@ -528,14 +527,6 @@ def project_page(index):
         active = " is-active" if name == "elevations" else ""
         return f'<div class="draw-panel{layout}{active}" data-panel="{name}">{buttons}</div>'
 
-    # The closing image fills the width and is trimmed top and bottom on wide screens;
-    # an optional "focus" in content.json says which part to keep in view.
-    closing_focus = (pics["closing"] or {}).get("focus")
-    closing = f"""
-    <div class="closing">
-      {img(pics["closing"], f"{title} render", style=f"object-position: {closing_focus}" if closing_focus else "")}
-    </div>""" if pics["closing"] else ""
-
     # A project's written description shows under its lead line once it has one:
     # add "description": ["first paragraph", "second paragraph"] to its entry in PROJECTS.
     paragraphs = project.get("description", [])
@@ -590,7 +581,7 @@ def project_page(index):
         {panel("sections")}
         {panel("plans")}
       </div>
-    </section>{closing}
+    </section>
     <nav class="pager wrap" aria-label="Projects">
       <a href="/design/{prev['slug']}/"><span class="ph" aria-hidden="true">{img(images(prev['slug'])['thumb'], "")}</span><span><span class="label">Previous</span><strong>← {prev['title']}</strong></span></a>
       <a href="/design/{nxt['slug']}/"><span><span class="label">Next</span><strong>{nxt['title']} →</strong></span><span class="ph" aria-hidden="true">{img(images(nxt['slug'])['thumb'], "")}</span></a>
