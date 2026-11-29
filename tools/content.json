@@ -475,40 +475,52 @@
         ],
         "plans": [
           {
-            "src": "/assets/design/the-green-everest/plan-1.webp",
-            "w": 1003,
-            "h": 979,
+            "src": "/assets/design/the-green-everest/plan-site.webp",
+            "w": 880,
+            "h": 800,
             "caption": "Site layout"
           },
           {
-            "src": "/assets/design/the-green-everest/plan-2.webp",
-            "w": 2518,
-            "h": 2800,
+            "src": "/assets/design/the-green-everest/plan-ground.webp",
+            "w": 2400,
+            "h": 2278,
             "caption": "Ground floor plan"
           },
           {
-            "src": "/assets/design/the-green-everest/plan-3.webp",
-            "w": 2189,
-            "h": 2800,
+            "src": "/assets/design/the-green-everest/plan-first.webp",
+            "w": 2400,
+            "h": 2278,
             "caption": "First floor plan"
           },
           {
-            "src": "/assets/design/the-green-everest/plan-4.webp",
-            "w": 2256,
-            "h": 2800,
+            "src": "/assets/design/the-green-everest/plan-second.webp",
+            "w": 2400,
+            "h": 2278,
             "caption": "Second floor plan"
           },
           {
-            "src": "/assets/design/the-green-everest/plan-5.webp",
-            "w": 2800,
-            "h": 1497,
-            "caption": "Tower floors 1 and 8"
+            "src": "/assets/design/the-green-everest/plan-tower-1.webp",
+            "w": 2400,
+            "h": 2278,
+            "caption": "1st tower floor plan"
           },
           {
-            "src": "/assets/design/the-green-everest/plan-6.webp",
-            "w": 2800,
-            "h": 1464,
-            "caption": "Tower floors 16 and 32"
+            "src": "/assets/design/the-green-everest/plan-tower-8.webp",
+            "w": 2400,
+            "h": 2278,
+            "caption": "8th tower floor plan"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-tower-16.webp",
+            "w": 2400,
+            "h": 2278,
+            "caption": "16th tower floor plan"
+          },
+          {
+            "src": "/assets/design/the-green-everest/plan-tower-32.webp",
+            "w": 2400,
+            "h": 2278,
+            "caption": "32nd tower floor plan"
           }
         ]
       }
