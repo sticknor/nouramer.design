@@ -260,9 +260,10 @@ def write(rel, html):
 
 def home():
     cards = []
-    for project in PROJECTS[:3]:
+    # Every project, in one row that scrolls sideways.
+    for project in PROJECTS:
         cards.append(
-            f"""<a class="feature" href="/design/{project['slug']}/">
+            f"""<a class="feature rail-item" href="/design/{project['slug']}/">
           <span class="media">{thumb_pair(project)}</span>
           <span class="feature-meta"><span class="num">{project['num']}</span><span><strong>{project['title']}</strong><em>{project['programme']}, {project['location']}</em></span></span>
         </a>"""
@@ -317,13 +318,20 @@ def home():
       <p class="statement">For me, a building succeeds when it captivates people and moves them. I create sculptural, climate-driven spaces that are visually intriguing and remarkably striking, the kind of architecture people stop to look at. Underneath that visual presence is a deeper purpose: to stir emotion, inspire, and care for the well-being of the people who use each space.</p>
       <p class="inline-links"><a href="/about/">About</a><a href="/files/nour-amer-resume.pdf">Resume</a><a href="/contact/">Contact</a></p>
     </section>
-    <section class="section wrap">
+    <section class="section wrap" data-rail>
       <div class="section-head">
         <h2>Selected Design</h2>
-        <a class="more" href="/design/">View all 05</a>
+        <a class="more" href="/design/">View all</a>
       </div>
-      <div class="features">
+      <div class="rail">
         {''.join(cards)}
+      </div>
+      <div class="rail-foot">
+        <div class="rail-progress" aria-hidden="true"><span></span></div>
+        <div class="rail-nav">
+          <button type="button" data-dir="-1" aria-label="Previous projects" disabled>←</button>
+          <button type="button" data-dir="1" aria-label="Next projects">→</button>
+        </div>
       </div>
     </section>
     <section class="section wrap">
