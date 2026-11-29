@@ -220,7 +220,7 @@ def page(title, description, body_class, current, main):
     <div class="wrap footer-grid">
       <div>
         <p class="wordmark">Nour Amer</p>
-        <p class="footer-cred">Architect<br>LEED Green Associate<br>Master’s candidate in Architecture<br>Based in NYC</p>
+        <p class="footer-cred">Architect<br>LEED Green Associate<br>Master’s candidate in Architecture<br>NY, New York</p>
       </div>
       <div>
         <p class="label footer-label">Index</p>

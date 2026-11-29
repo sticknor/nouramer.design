@@ -395,7 +395,11 @@ body.home .site-footer {
 }
 
 /* The home statement is a full paragraph, so it gets a wider measure. */
-.practice .statement { max-width: 30em; text-wrap: pretty; }
+.practice .statement {
+  max-width: 32em;
+  font-size: clamp(24px, 2.2vw, 30px);
+  text-wrap: pretty;
+}
 
 .inline-links {
   display: flex;
@@ -1468,7 +1472,7 @@ html.is-unlocked .library { display: block; }
 
   .practice { padding-top: 72px; }
 
-  .practice .statement { font-size: 22px; }
+  .practice .statement { font-size: 20px; }
 
   .hero { min-height: 70vh; }
 }
