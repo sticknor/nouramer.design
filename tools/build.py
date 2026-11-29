@@ -149,6 +149,22 @@ PROJECTS = [
         ],
         "sheets": "Plans · Sections · Details",
     },
+    # Location, year, software, concept line and description are still to come for this
+    # one. An empty location or lead is simply left off the pages.
+    {
+        "slug": "the-all-views-restaurant",
+        "num": "06",
+        "title": "The All Views Restaurant",
+        "programme": "Restaurant",
+        "location": "",
+        "type": "Hospitality",
+        "key": "hospitality",
+        "year": "—",
+        "kind": "Academic",
+        "software": "—",
+        "lead": "",
+        "sheets": "Plans · Sections · Details",
+    },
 ]
 
 
@@ -324,6 +340,11 @@ def rail_arrows(what):
 RAIL_PROGRESS = '<div class="rail-progress" aria-hidden="true"><span></span></div>'
 
 
+def programme_and_place(project):
+    """"Programme, Location", or just the programme while a project has no location yet."""
+    return ", ".join(part for part in (project["programme"], project["location"]) if part)
+
+
 def thumb_pair(project):
     """Project thumbnail, with a second render that shows on hover when there is one."""
     pics = images(project["slug"])
@@ -347,7 +368,7 @@ def home():
         cards.append(
             f"""<a class="feature rail-item" href="/design/{project['slug']}/">
           <span class="media">{thumb_pair(project)}</span>
-          <span class="feature-meta"><span class="num">{project['num']}</span><span><strong>{project['title']}</strong><em>{project['programme']}, {project['location']}</em></span></span>
+          <span class="feature-meta"><span class="num">{project['num']}</span><span><strong>{project['title']}</strong><em>{programme_and_place(project)}</em></span></span>
         </a>"""
         )
     # Each splash scene is a short film with a still render underneath. The still
@@ -460,7 +481,7 @@ def design_index():
           <span class="thumb">{thumb_pair(project)}</span>
           <span class="name"><strong>{project['title']}</strong></span>
           <span class="meta programme">{project['programme']}</span>
-          <span class="meta where">{project['location']}</span>
+          <span class="meta where">{project['location'] or "—"}</span>
           <span class="meta kind">{project['type']}</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>"""
@@ -469,7 +490,7 @@ def design_index():
     <section class="page-intro wrap">
       <p class="label">Index / Design</p>
       <h1 class="page-title">Design</h1>
-      <p class="lede">Academic projects — research, cultural, high-rise and residential — each documented from concept to drawing set.</p>
+      <p class="lede">Academic projects — research, cultural, high-rise, residential and hospitality — each documented from concept to drawing set.</p>
     </section>
     <section class="wrap" data-filter-group>
       <div class="filters" role="group" aria-label="Filter projects">
@@ -478,6 +499,7 @@ def design_index():
         <button type="button" data-filter="cultural" aria-pressed="false">Cultural</button>
         <button type="button" data-filter="high-rise" aria-pressed="false">High-rise</button>
         <button type="button" data-filter="residential" aria-pressed="false">Residential</button>
+        <button type="button" data-filter="hospitality" aria-pressed="false">Hospitality</button>
       </div>
       <div class="sheet-head"><span>No.</span><span></span><span>Project</span><span>Programme</span><span>Location</span><span>Type</span><span></span></div>
       <div class="sheet">
@@ -487,7 +509,7 @@ def design_index():
 """
     write("design/index.html", page(
         "Design — Nour Amer",
-        "Academic projects by Nour Amer, from research and cultural work to high-rise and residential.",
+        "Academic projects by Nour Amer, from research and cultural work to high-rise, residential and hospitality.",
         "page",
         "design",
         main,
@@ -567,18 +589,21 @@ def project_page(index):
         else ""
     )
 
+    lead = f'<p class="lead">{project["lead"]}</p>' if project["lead"] else ""
+    where = f" in {project['location']}" if project["location"] else ""
+
     main = f"""
     <section class="hero">
       <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}</div>
       <div class="hero-copy wrap">
-        <p class="label">{project['num']} / 05</p>
+        <p class="label">{project['num']} / {len(PROJECTS):02d}</p>
         <h1>{project['title']}</h1>
         <p class="sub">{project['programme']}</p>
       </div>
     </section>
     <div class="project-body wrap">
       <aside class="facts">
-        <p class="fact"><span class="label">Location</span>{project['location']}</p>
+        <p class="fact"><span class="label">Location</span>{project['location'] or "—"}</p>
         <p class="fact"><span class="label">Type</span>{project['type']}</p>
         <p class="fact"><span class="label">Year</span>{project['year']}</p>
         <p class="fact"><span class="label">Status</span>{project['kind']}</p>
@@ -591,7 +616,7 @@ def project_page(index):
         </nav>
       </aside>
       <div>
-        <p class="lead">{project['lead']}</p>{description}
+        {lead}{description}
       </div>
     </div>{gallery_section}
     <section class="block wrap" id="concept">
@@ -620,7 +645,7 @@ def project_page(index):
 """
     write(f"design/{project['slug']}/index.html", page(
         f"{project['title']} — Nour Amer",
-        f"{project['title']}, {project['programme']} in {project['location']}.",
+        f"{project['title']}, {project['programme']}{where}.",
         "page",
         "design",
         main,

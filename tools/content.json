@@ -692,6 +692,107 @@
         "w": 1128,
         "h": 816
       }
+    },
+    "the-all-views-restaurant": {
+      "hero": {
+        "src": "/assets/design/the-all-views-restaurant/hero.webp",
+        "w": 1264,
+        "h": 848
+      },
+      "thumb": {
+        "src": "/assets/design/the-all-views-restaurant/thumb.webp",
+        "w": 800,
+        "h": 537
+      },
+      "alt": {
+        "src": "/assets/design/the-all-views-restaurant/thumb-alt.webp",
+        "w": 800,
+        "h": 537
+      },
+      "gallery": [
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-1.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-2.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-3.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-4.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-5.webp",
+          "w": 1264,
+          "h": 848
+        },
+        {
+          "src": "/assets/design/the-all-views-restaurant/render-6.webp",
+          "w": 1264,
+          "h": 848
+        }
+      ],
+      "diagrams": [
+        {
+          "src": "/assets/design/the-all-views-restaurant/diagram-1.webp",
+          "w": 1595,
+          "h": 448,
+          "caption": "Form generation"
+        }
+      ],
+      "drawings": {
+        "elevations": [
+          {
+            "src": "/assets/design/the-all-views-restaurant/elevation-1.webp",
+            "w": 2800,
+            "h": 628,
+            "caption": "Elevation A"
+          },
+          {
+            "src": "/assets/design/the-all-views-restaurant/elevation-2.webp",
+            "w": 2800,
+            "h": 1139,
+            "caption": "Elevation B"
+          }
+        ],
+        "sections": [
+          {
+            "src": "/assets/design/the-all-views-restaurant/section-1.webp",
+            "w": 2800,
+            "h": 634,
+            "caption": "Section A–A"
+          },
+          {
+            "src": "/assets/design/the-all-views-restaurant/section-2.webp",
+            "w": 2800,
+            "h": 1000,
+            "caption": "Section B–B"
+          }
+        ],
+        "plans": [
+          {
+            "src": "/assets/design/the-all-views-restaurant/plan-1.webp",
+            "w": 2800,
+            "h": 1536,
+            "caption": "Master plan"
+          },
+          {
+            "src": "/assets/design/the-all-views-restaurant/plan-2.webp",
+            "w": 2800,
+            "h": 1777,
+            "caption": "First floor plan"
+          }
+        ]
+      }
     }
   },
   "client": {
