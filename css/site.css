@@ -710,6 +710,10 @@ body.home .site-footer {
   color: #d7d7d7;
 }
 
+@media (min-width: 1025px) {
+  .cols.n3 { grid-template-columns: repeat(3, 1fr); gap: 32px; }
+}
+
 .block { padding-top: 88px; }
 
 .block h2 {

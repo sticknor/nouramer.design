@@ -90,6 +90,17 @@ PROJECTS = [
         "kind": "Academic",
         "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray",
         "lead": "A response to site.",
+        "description": [
+            "Born from the restless movement of ships navigating the waters of Port Said, the design draws "
+            "from the poetic tension of sails caught by the wind — where force becomes form, and movement "
+            "is frozen in space.",
+            "The sail becomes an architectural gesture: a fluid, concave triangular geometry shaped by wind, "
+            "repeated, rotated, and transformed to generate the building’s clustered form. Each iteration "
+            "shifts in orientation, creating a composition that appears to unfold and move across the site.",
+            "The architecture becomes a still image of motion — an interplay of tension, rhythm, and "
+            "transformation — translating the spirit of the sea and the identity of Port Said into a "
+            "contemporary architectural language.",
+        ],
         "sheets": "Plans · Sections · Details",
     },
     {
@@ -530,8 +541,10 @@ def project_page(index):
     # A project's written description shows under its lead line once it has one:
     # add "description": ["first paragraph", "second paragraph"] to its entry in PROJECTS.
     paragraphs = project.get("description", [])
+    # Three paragraphs sit three across on wide screens rather than leaving one alone on a second row.
+    cols_class = "cols n3" if len(paragraphs) == 3 else "cols"
     description = (
-        '\n        <div class="cols">{}</div>'.format("".join(f"<p>{text}</p>" for text in paragraphs))
+        '\n        <div class="{}">{}</div>'.format(cols_class, "".join(f"<p>{text}</p>" for text in paragraphs))
         if paragraphs
         else ""
     )
