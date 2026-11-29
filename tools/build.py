@@ -893,7 +893,7 @@ def about():
                 "Young Visionary Architecture Competition YVAC2023 (2023)",
                 "TerraViva La Juanita Competition (2025)",
             ]),
-            ("All semesters", "Dean’s List", "Ranked #1 across entire class", []),
+            ("All semesters", "Dean’s List", "Ranked #1 in undergraduate architecture class across all semesters", []),
         ]),
         ("Education", [
             ("Sep 2026 – Present", "Master of Architecture", "New York Institute of Technology", []),
