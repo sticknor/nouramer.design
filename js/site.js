@@ -238,19 +238,16 @@
     film.addEventListener("playing", function () { film.classList.add("is-ready"); });
   });
 
-  // Home tiles: while the pointer rests on one, its other images slide into the frame.
+  // Home tiles: while the pointer rests on one, its other images fade in one after
+  // another, with the same fade the project cards use for their second render.
+  // On leaving, the tile fades back to its first image, as the cards do.
   document.querySelectorAll("[data-cycle]").forEach(function (door) {
-    var track = door.querySelector(".door-track");
-    if (!track || reduced) return;
-    var shots = Array.prototype.slice.call(track.querySelectorAll("img"));
+    if (reduced) return;
+    var shots = Array.prototype.slice.call(door.querySelectorAll(".door-media img"));
     if (shots.length < 2) return;
-    // A copy of the first image at the end lets the row loop round without rewinding.
-    var copy = shots[0].cloneNode(false);
-    copy.alt = "";
-    track.appendChild(copy);
-    shots.push(copy);
 
-    var STEP = 1800;
+    var FADE = 200; // matches the fade in site.css
+    var STEP = 1500;
     var at = 0;
     var timer = null;
 
@@ -258,23 +255,25 @@
       shots.forEach(function (shot) { shot.loading = "eager"; });
     }
 
-    function place(instant) {
-      track.classList.toggle("is-instant", instant);
-      track.style.setProperty("--at", at);
+    // The first image is always there underneath; the others fade in and out over it.
+    function show(next) {
+      var from = shots[at];
+      var to = shots[next];
+      if (at > 0 && next > 0) {
+        // Keep the outgoing image solid underneath until the next has faded in.
+        from.classList.add("is-under");
+        window.setTimeout(function () { from.classList.remove("is-under"); }, FADE);
+      }
+      if (at > 0) from.classList.remove("is-on");
+      if (next > 0) to.classList.add("is-on");
+      at = next;
     }
 
     // Moves on one image. Returns false if the next one has not loaded yet.
     function advance() {
-      if (at === shots.length - 1) {
-        // Resting on the copy of the first image: swap to the real one, unseen.
-        at = 0;
-        place(true);
-        void track.offsetWidth;
-      }
-      var next = shots[at + 1];
-      if (!next.complete || !next.naturalWidth) return false;
-      at += 1;
-      place(false);
+      var next = (at + 1) % shots.length;
+      if (!shots[next].complete || !shots[next].naturalWidth) return false;
+      show(next);
       return true;
     }
 
@@ -291,22 +290,13 @@
     function end() {
       if (timer) window.clearTimeout(timer);
       timer = null;
+      show(0);
     }
 
     door.addEventListener("mouseenter", start);
     door.addEventListener("mouseleave", end);
     door.addEventListener("focusin", start);
     door.addEventListener("focusout", end);
-
-    // Fetch the other images shortly before the tile scrolls into view.
-    if ("IntersectionObserver" in window) {
-      var near = new IntersectionObserver(function (entries) {
-        if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-        load();
-        near.disconnect();
-      }, { rootMargin: "400px" });
-      near.observe(door);
-    }
   });
 
   document.querySelectorAll("[data-filter-group]").forEach(function (group) {
