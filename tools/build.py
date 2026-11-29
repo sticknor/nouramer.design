@@ -492,6 +492,15 @@ def project_page(index):
       {img(pics["closing"], f"{title} render")}
     </div>""" if pics["closing"] else ""
 
+    # A project's written description shows under its lead line once it has one:
+    # add "description": ["first paragraph", "second paragraph"] to its entry in PROJECTS.
+    paragraphs = project.get("description", [])
+    description = (
+        '\n        <div class="cols">{}</div>'.format("".join(f"<p>{text}</p>" for text in paragraphs))
+        if paragraphs
+        else ""
+    )
+
     main = f"""
     <section class="hero">
       <div class="hero-still">{img(pics["hero"], f"{title} render", eager=True)}</div>
@@ -516,11 +525,7 @@ def project_page(index):
         </nav>
       </aside>
       <div>
-        <p class="lead">{project['lead']}</p>
-        <div class="cols">
-          <p>Description to come.</p>
-          <p>Description to come.</p>
-        </div>
+        <p class="lead">{project['lead']}</p>{description}
       </div>
     </div>{gallery_section}
     <section class="block wrap" id="concept">
