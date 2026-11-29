@@ -68,6 +68,14 @@ PROJECTS = [
         "kind": "Academic",
         "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp",
         "lead": "Juxtaposition of masses, material and light.",
+        "description": [
+            "Rooted in the philosophy of light versus darkness, the design explores the transformative "
+            "power of light as it penetrates the deepest shadows, symbolizing revival, hope, and rebirth.",
+            "Set against the sea, the cinema draws inspiration from the iconic imagery of Titanic, "
+            "translating the dramatic encounter between the ship and the iceberg into a bold architectural "
+            "gesture. The form emerges as a sculptural dialogue between solid and void, darkness and light, "
+            "land and sea — creating an experience where architecture becomes a story of transformation.",
+        ],
         "sheets": "Plans · Sections · Details",
     },
     {
