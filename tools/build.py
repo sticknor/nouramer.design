@@ -43,6 +43,17 @@ PROJECTS = [
         "kind": "Academic",
         "software": "Rhino, Revit, AutoCAD, Enscape, Lumion, Photoshop",
         "lead": "A research facility caught between two states — gliding above the land and diving toward the water.",
+        "description": [
+            "Inspired by the effortless agility of the manta ray, the design translates its fluid movement "
+            "into architecture through sweeping curves, aerodynamic forms, and a continuous sense of motion. "
+            "The structure is conceived as if caught between two states — gliding above the land and diving "
+            "toward the water.",
+            "The project’s name is rooted in its location and typology, while the number “33” captures a "
+            "defining gesture of the architecture: the angle at which the structure meets the road. This "
+            "deliberate inclination becomes a symbolic threshold, expressing the moment of departure — where "
+            "architecture leaves the ground to dive, glide, and soar freely into the water. The result is an "
+            "architecture that does not simply occupy its surroundings, but moves with them.",
+        ],
         "sheets": "Plans · Sections · Details · 8 sheets",
     },
     {
