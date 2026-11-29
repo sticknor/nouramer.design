@@ -86,10 +86,10 @@ PROJECTS = [
         "location": "Port Said, Egypt",
         "type": "Cultural",
         "key": "cultural",
-        "year": "—",
+        "year": "2022",
         "kind": "Academic",
-        "software": "—",
-        "lead": "Concept line to come.",
+        "software": "Rhino, Lumion, Photoshop, InDesign, AutoCAD, SketchUp, V-Ray",
+        "lead": "A response to site.",
         "sheets": "Plans · Sections · Details",
     },
     {
